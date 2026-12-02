@@ -4,6 +4,7 @@ from pathlib import Path
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 GROUND = "roygbv"
+GROUND_LEN = len(GROUND)
 
 
 def part1(instructions: str):
@@ -11,14 +12,8 @@ def part1(instructions: str):
     steps = 0
     for c in instructions:
         next_index = GROUND.index(c)
-        if next_index > ground_index:
-            steps += next_index - ground_index
-            ground_index = next_index
-        elif next_index == ground_index:
-            steps += len(GROUND)
-        else:
-            steps += (next_index + len(GROUND)) - ground_index
-            ground_index = next_index
+        steps += (next_index - ground_index) % GROUND_LEN or GROUND_LEN
+        ground_index = next_index
     return steps
 
 
