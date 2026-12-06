@@ -41,15 +41,6 @@ def depth_paint(light: Light, painted: dict[int, int], depth=0):
             depth_paint(other, painted, depth)
 
 
-def part1(lights: dict[int, Light]) -> int:
-    corners = [l for l in lights.values() if len(l.others) == 2]
-    painted = {l.id: 0 for l in corners}
-    for corner in corners:
-        depth_paint(corner, painted)
-    max_depth = max(painted.values())
-    return next(l_id for l_id, depth in painted.items() if depth == max_depth)
-
-
 class Coord(NamedTuple):
     x: int
     y: int
@@ -96,7 +87,7 @@ TRANSFORMS = [
 ]
 
 
-def part2(lights: dict[int, Light]) -> str:
+def solve(lights: dict[int, Light]) -> str:
     corners = [l for l in lights.values() if len(l.others) == 2]
 
     first_corner = corners[0]
@@ -108,6 +99,11 @@ def part2(lights: dict[int, Light]) -> str:
     adjacent_corner = next(c for c in corners if c.id not in {first_corner.id, far_corner.id})
     painted_second = {adjacent_corner.id: 0}
     depth_paint(adjacent_corner, painted_second)
+
+    middle_depth = far_corner_depth // 2
+    middle_first = {i for i, d in painted_first.items() if d == middle_depth}
+    middle_second = {i for i, d in painted_second.items() if d == middle_depth}
+    middle = (middle_first & middle_second).pop()
 
     arb_coords = make_arb_coords(first_corner, painted_first, painted_second)
 
@@ -121,7 +117,7 @@ def part2(lights: dict[int, Light]) -> str:
         offset = known_locs[first_known] - transf(known_locs_arb[first_known])
         if all(known_locs[k] == offset + transf(known_locs_arb[k]) for k in known_keys[1:]):
             final_coord = transf(target_coord) + offset
-            return f"{final_coord.x},{final_coord.y}"
+            return f"{middle}\n{final_coord.x},{final_coord.y}"
 
     return "NOT FOUND"
 
@@ -131,5 +127,4 @@ if __name__ == "__main__":
     LIGHT_LINES = list(DATA.splitlines())
 
     LIGHTS = build_connections(LIGHT_LINES)
-    print(part1(LIGHTS))
-    print(part2(LIGHTS))
+    print(solve(LIGHTS))
