@@ -1,3 +1,4 @@
+from collections import deque
 from pathlib import Path
 from typing import NamedTuple
 
@@ -32,13 +33,14 @@ def build_connections(lines: list[str]):
     return lights
 
 
-def depth_paint(light: Light, painted: dict[int, int], depth=0):
-    depth += 1
-    for other in light.others:
-        other_depth = painted.get(other.id, 99e9)
-        if depth < other_depth:
-            painted[other.id] = depth
-            depth_paint(other, painted, depth)
+def depth_paint(corner: Light, painted: dict[int, int]):
+    queue = deque([corner])
+    while queue:
+        light = queue.popleft()
+        for other in light.others:
+            if other.id not in painted:
+                painted[other.id] = painted[light.id] + 1
+                queue.append(other)
 
 
 class Coord(NamedTuple):
