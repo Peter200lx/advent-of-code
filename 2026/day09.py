@@ -88,9 +88,9 @@ def part2(board: dict[Coord, str]):
     # https://www.reddit.com/r/adventofcode/comments/1yghwul/comment/19tv9a4ejaow4/
     possibilities = {pos: TRACE_ADJ_FULL[char] for pos, char in board.items()}
 
-    prev_state = {}
-    while prev_state != possibilities:
-        prev_state = possibilities.copy()
+    changed = True
+    while changed:
+        changed = False
         for loc, dir_set in possibilities.items():
             if len(dir_set) <= 2:  # Determined or obstruction location
                 continue
@@ -114,7 +114,9 @@ def part2(board: dict[Coord, str]):
                 # No-op if head_loc is not adjacent to loc aka not one of ADJACENT_LOCS
                 candidate_dirs.discard(head_loc - loc)
 
-            possibilities[loc] = candidate_dirs
+            if candidate_dirs != possibilities[loc]:
+                possibilities[loc] = candidate_dirs
+                changed = True
 
     return {pos: REV_TRACE_ADJ_FULL[frozenset(ds)] for pos, ds in possibilities.items()}
 
