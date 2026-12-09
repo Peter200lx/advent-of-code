@@ -30,6 +30,12 @@ TRACE_ADJ = {
     "L": {Coord(0, -1), Coord(1, 0)},
     "J": {Coord(-1, 0), Coord(0, -1)},
 }
+TRACE_ADJ_FULL = {
+    **TRACE_ADJ,
+    "#": set(),
+    ".": {Coord(1, 0), Coord(-1, 0), Coord(0, 1), Coord(0, -1)},
+}
+REV_TRACE_ADJ_FULL = {frozenset(v): k for k, v in TRACE_ADJ_FULL.items()}
 
 
 def print_board(board: dict[Coord, str]):
@@ -80,14 +86,7 @@ def part1(board: dict[Coord, str]):
 def part2(board: dict[Coord, str]):
     # Logic for part 2 adapted from this reddit solution
     # https://www.reddit.com/r/adventofcode/comments/1yghwul/comment/19tv9a4ejaow4/
-    trace_adj_all = {
-        **TRACE_ADJ,
-        "#": set(),
-        ".": {Coord(1, 0), Coord(-1, 0), Coord(0, 1), Coord(0, -1)},
-    }
-    reverse_trace = {frozenset(v): k for k, v in trace_adj_all.items()}
-
-    possibilities = {pos: trace_adj_all[char] for pos, char in board.items()}
+    possibilities = {pos: TRACE_ADJ_FULL[char] for pos, char in board.items()}
 
     prev_state = {}
     while prev_state != possibilities:
@@ -117,7 +116,7 @@ def part2(board: dict[Coord, str]):
 
             possibilities[loc] = candidate_dirs
 
-    return {pos: reverse_trace[frozenset(ds)] for pos, ds in possibilities.items()}
+    return {pos: REV_TRACE_ADJ_FULL[frozenset(ds)] for pos, ds in possibilities.items()}
 
 
 if __name__ == "__main__":
