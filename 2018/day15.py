@@ -1,6 +1,6 @@
 import sys
 from copy import copy
-from typing import Dict, List, NamedTuple, Optional, Set, Tuple
+from typing import NamedTuple, Optional
 
 import numpy as np
 
@@ -113,7 +113,7 @@ class Creature:
         self.attack = attack
         self.hp = hp
 
-        self.all_creatures: Dict[Coord, "Creature"] = {}
+        self.all_creatures: dict[Coord, "Creature"] = {}
 
         self.part_2: bool = False
 
@@ -124,17 +124,17 @@ class Creature:
         return f"{self.species}({self.hp})"
 
     @property
-    def friends(self) -> Dict[Coord, "Creature"]:
+    def friends(self) -> dict[Coord, "Creature"]:
         return {l: c for l, c in self.all_creatures.items() if c.species == self.species}
 
     def friendly_hp(self) -> int:
         return sum(c.hp for c in self.friends.values())
 
     @property
-    def foes(self) -> Dict[Coord, "Creature"]:
+    def foes(self) -> dict[Coord, "Creature"]:
         return {l: c for l, c in self.all_creatures.items() if c.species != self.species}
 
-    def possible_moves(self, board: np.ndarray) -> Set[Coord]:
+    def possible_moves(self, board: np.ndarray) -> set[Coord]:
         return {loc for loc in adjacent_locs(board, self.loc) if loc not in self.all_creatures}
 
     def adjacent_foe(self, board: np.ndarray) -> Optional["Creature"]:
@@ -145,7 +145,7 @@ class Creature:
             return self.foes[foe_loc]
         return None
 
-    def closest_point(self, board: np.ndarray, loc: Coord, potential: Set[Coord]) -> Optional[Coord]:
+    def closest_point(self, board: np.ndarray, loc: Coord, potential: set[Coord]) -> Coord | None:
         loc_board = board.copy()
         loc_board[loc_board == 0] = -1
         for c_loc in self.all_creatures:
@@ -153,7 +153,7 @@ class Creature:
                 loc_board[c_loc] = -2
         return simulate_water(loc_board, loc, potential)
 
-    def select_enemy_destination(self, board: np.ndarray) -> Optional[Coord]:
+    def select_enemy_destination(self, board: np.ndarray) -> Coord | None:
         if not self.possible_moves(board):
             return
         foe_adjacent = {fal for fl in self.foes for fal in adjacent_locs(board, fl) if fal not in self.all_creatures}
@@ -190,12 +190,12 @@ class Creature:
             del self.all_creatures[self.loc]
 
 
-def adjacent_locs(board: np.ndarray, loc: Coord) -> List[Coord]:
+def adjacent_locs(board: np.ndarray, loc: Coord) -> list[Coord]:
     possible_locs = [(loc.y - 1, loc.x), (loc.y, loc.x - 1), (loc.y, loc.x + 1), (loc.y + 1, loc.x)]
     return [Coord(l[0], l[1]) for l in possible_locs if board[l] >= -1]
 
 
-def simulate_water(board: np.ndarray, start_loc: Coord, final_locs: Set[Coord]) -> Optional[Coord]:
+def simulate_water(board: np.ndarray, start_loc: Coord, final_locs: set[Coord]) -> Coord | None:
     next_locs = {start_loc}
     cost = 0
     while next_locs:
@@ -217,7 +217,7 @@ def simulate_water(board: np.ndarray, start_loc: Coord, final_locs: Set[Coord]) 
     return None
 
 
-def parse_board(board_str_list: List[str]) -> Tuple[np.ndarray, Dict[Coord, Creature]]:
+def parse_board(board_str_list: list[str]) -> tuple[np.ndarray, dict[Coord, Creature]]:
     npcs = {}
     for y, line in enumerate(board_str_list):
         for x, c in enumerate(line):
@@ -228,7 +228,7 @@ def parse_board(board_str_list: List[str]) -> Tuple[np.ndarray, Dict[Coord, Crea
     return np.array(board_str_list, dtype=np.int32), npcs
 
 
-def print_board(board: np.ndarray, npcs: Dict[Coord, Creature]):
+def print_board(board: np.ndarray, npcs: dict[Coord, Creature]):
     for y, line in enumerate(board):
         line = [
             (" " if board[y, x] >= -1 else "█") if (y, x) not in npcs else npcs[(y, x)].species
@@ -240,7 +240,7 @@ def print_board(board: np.ndarray, npcs: Dict[Coord, Creature]):
         print("".join(line))
 
 
-def run_game(board: np.ndarray, npcs: Dict[Coord, Creature]) -> int:
+def run_game(board: np.ndarray, npcs: dict[Coord, Creature]) -> int:
     for npc in npcs.values():
         npc.all_creatures = npcs
     count = 0
@@ -261,7 +261,7 @@ def run_game(board: np.ndarray, npcs: Dict[Coord, Creature]) -> int:
         count += 1
 
 
-def run_part_2(board: np.ndarray, npcs: Dict[Coord, Creature]):
+def run_part_2(board: np.ndarray, npcs: dict[Coord, Creature]):
     elf_attack = 4
     while True:
         tweaked_npcs = copy(npcs)

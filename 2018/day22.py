@@ -1,7 +1,6 @@
 import sys
 from collections import namedtuple
 from heapq import heappop, heappush
-from typing import Dict, List, Set, Tuple
 
 import numpy as np
 
@@ -51,7 +50,7 @@ TOOL_TO_REGION = {
 }
 
 
-def parse_input(instructions: str) -> Tuple[int, Coord]:
+def parse_input(instructions: str) -> tuple[int, Coord]:
     instructions = instructions.split("\n")
     depth = int(instructions[0].split()[1])
     x, y = instructions[1].split()[1].split(",")
@@ -82,7 +81,7 @@ def build_soil(depth: int, target: Coord, bonus_size: int = 10) -> np.ndarray:
     return np.fromfunction(field_type_vector, field_size, dtype=np.int32)
 
 
-def init_tool_heatmaps(field: np.ndarray) -> Dict[int, np.ndarray]:
+def init_tool_heatmaps(field: np.ndarray) -> dict[int, np.ndarray]:
     tool_heatmap = {}
 
     for t in TOOL_TYPE:
@@ -92,7 +91,7 @@ def init_tool_heatmaps(field: np.ndarray) -> Dict[int, np.ndarray]:
     return tool_heatmap
 
 
-def adjacent_locs(field: np.ndarray, loc: Coord) -> Set[Coord]:
+def adjacent_locs(field: np.ndarray, loc: Coord) -> set[Coord]:
     possible_locs = set()
     if loc.y > 0:
         possible_locs.add(Coord(loc.y - 1, loc.x))
@@ -105,7 +104,7 @@ def adjacent_locs(field: np.ndarray, loc: Coord) -> Set[Coord]:
     return {l for l in possible_locs if field[l] != -1}
 
 
-def simulate_water(t_field: np.ndarray, check_locs: Set[Coord], cost: int) -> Set[Coord]:
+def simulate_water(t_field: np.ndarray, check_locs: set[Coord], cost: int) -> set[Coord]:
     updated_locs = set()
     next_locs = check_locs
     while next_locs:
@@ -120,7 +119,7 @@ def simulate_water(t_field: np.ndarray, check_locs: Set[Coord], cost: int) -> Se
     return updated_locs
 
 
-def step_tool(base_field: np.ndarray, tool_fields: Dict[int, np.ndarray], this_check: ToCheck) -> List[ToCheck]:
+def step_tool(base_field: np.ndarray, tool_fields: dict[int, np.ndarray], this_check: ToCheck) -> list[ToCheck]:
     t_field = tool_fields[this_check.tool]
     assert t_field[this_check.loc] >= 0
     active_locations = simulate_water(t_field, {this_check.loc}, this_check.start_cost)

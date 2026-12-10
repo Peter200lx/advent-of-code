@@ -17,7 +17,7 @@ class Light:
         if self.others:
             return f"Light({self.id}, {[o.id for o in self.others]})"
         else:
-            return f"Light({self.id}, {[o for o in self.others_ids]})"
+            return f"Light({self.id}, {[*self.others_ids]})"
 
 
 def build_connections(lines: list[str]):

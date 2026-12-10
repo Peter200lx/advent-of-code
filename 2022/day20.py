@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import List
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -9,8 +8,8 @@ KEY = 811589153
 P2_COUNT = 10
 
 
-def solve(seq: List[int], count: int = 1) -> int:
-    moved_list = [i for i in range(len(seq))]
+def solve(seq: list[int], count: int = 1) -> int:
+    moved_list = [*range(len(seq))]
     for n in list(moved_list) * count:
         i = moved_list.index(n)
         moved_list.pop(i)

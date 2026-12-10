@@ -1,6 +1,5 @@
 from pathlib import Path
 import re
-from typing import Tuple, List
 
 import numpy as np
 
@@ -10,7 +9,7 @@ TURN_RE = re.compile(r"turn (on|off) (\d+),(\d+) through (\d+),(\d+)")
 TOGGLE_RE = re.compile(r"toggle (\d+),(\d+) through (\d+),(\d+)")
 
 
-def parse_line(line: str) -> Tuple[str, int, int, int, int]:
+def parse_line(line: str) -> tuple[str, int, int, int, int]:
     match = TURN_RE.match(line)
     if match:
         direction, *coords = match.groups()
@@ -22,7 +21,7 @@ def parse_line(line: str) -> Tuple[str, int, int, int, int]:
     raise ValueError(f"Input line '{line}' didn't match any regex")
 
 
-def process_instructions_p1(grid, cmds: List[str]):
+def process_instructions_p1(grid, cmds: list[str]):
     for line in cmds:
         instruction, x1, y1, x2, y2 = parse_line(line)
         if instruction == "on":
@@ -35,7 +34,7 @@ def process_instructions_p1(grid, cmds: List[str]):
             raise ValueError(f"Unrecognized instruction '{instruction}'")
 
 
-def process_instructions_p2(grid, cmds: List[str]):
+def process_instructions_p2(grid, cmds: list[str]):
     for line in cmds:
         instruction, x1, y1, x2, y2 = parse_line(line)
         if instruction == "on":

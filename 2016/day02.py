@@ -5,7 +5,7 @@ INPUT_FILE = Path(__file__).with_suffix(".input")
 
 if __name__ == "__main__":
     DATA = INPUT_FILE.read_text().strip()
-    INSTRUCTIONS = [[char for char in line] for line in DATA.split("\n")]
+    INSTRUCTIONS = [[*line] for line in DATA.split("\n")]
 
     GRID = [
         [1, 2, 3],

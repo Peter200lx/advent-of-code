@@ -19,7 +19,7 @@ BOT_REGEX = re.compile(r"bot (\d*) gives low to (bot|output) (\d*) and high to (
 VALUE_REGEX = re.compile(r"value (\d*) goes to (bot|output) (\d*)")
 
 
-class Holder(object):
+class Holder:
     def __init__(self, id_num: int):
         self.id_num = id_num
         self.contents = list()
@@ -35,7 +35,7 @@ class Bot(Holder):
     def __init__(self, *args):
         self.low_target = None
         self.high_target = None
-        super(Bot, self).__init__(*args)
+        super().__init__(*args)
 
     def receive(self, chip: int):
         self.contents.append(chip)
@@ -109,7 +109,7 @@ def run_sim():
 
 if __name__ == "__main__":
     DATA = INPUT_FILE.read_text().strip()
-    INSTRUCTIONS = [line for line in DATA.split("\n")]
+    INSTRUCTIONS = [*DATA.split("\n")]
 
     setup_state(INSTRUCTIONS)
     run_sim()

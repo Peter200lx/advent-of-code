@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import List, Tuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -8,8 +7,8 @@ class Processor:
     def __init__(self):
         self.cycle = 0
         self.reg = 1
-        self.record: List[Tuple[int, int]] = []
-        self.screen: List[str] = [" "] * 240
+        self.record: list[tuple[int, int]] = []
+        self.screen: list[str] = [" "] * 240
 
     def inc_cycle(self):
         if self.reg - 1 <= self.cycle % 40 <= self.reg + 1:
@@ -30,7 +29,7 @@ class Processor:
     def op_noop(self, _param):
         self.inc_cycle()
 
-    def run(self, program: List[Tuple[str, str]]):
+    def run(self, program: list[tuple[str, str]]):
         for op, param in program:
             func = getattr(self, f"op_{op}")
             func(int(param) if param else None)

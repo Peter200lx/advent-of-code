@@ -1,6 +1,6 @@
 import re
 from collections import namedtuple
-from typing import Callable, Dict, List, Optional, Tuple
+from collections.abc import Callable
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
@@ -10,13 +10,13 @@ RE_NUMS = re.compile(r"-?\d+")
 
 
 class Processor:
-    mapping: Optional[Dict[int, Callable[[int, int, int], None]]]
+    mapping: dict[int, Callable[[int, int, int], None]] | None
 
     def __init__(self):
         self.registers = [0] * 4
         self.mapping = None
 
-    def _register_input(self, list_vals: List[int]) -> None:
+    def _register_input(self, list_vals: list[int]) -> None:
         for val in list_vals:
             assert 0 <= val < len(self.registers)
 
@@ -99,7 +99,7 @@ class Processor:
         self.registers = old_reg
         return valid_ops
 
-    def build_from_tests(self, tests: List[TestChange]) -> Dict[int, str]:
+    def build_from_tests(self, tests: list[TestChange]) -> dict[int, str]:
         possible_mapping = {}
         for test in tests:
             op_num = test.op_test[0]
@@ -135,7 +135,7 @@ class Processor:
         self.mapping[op_num](a, b, c)
 
 
-def parse_input(data_str: str) -> Tuple[List[TestChange], List[List[int]]]:
+def parse_input(data_str: str) -> tuple[list[TestChange], list[list[int]]]:
     test_inputs = []
     program = []
     test_strs, code_strs = data_str.split("\n\n\n")

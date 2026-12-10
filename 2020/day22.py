@@ -1,10 +1,9 @@
 from pathlib import Path
-from typing import List, Set, Tuple
 
 FILE_DIR = Path(__file__).parent
 
 
-def play_game(p1: List[int], p2: List[int]):
+def play_game(p1: list[int], p2: list[int]):
     while p1 and p2:
         p1_card, p2_card = p1.pop(0), p2.pop(0)
         if p1_card > p2_card:
@@ -17,8 +16,8 @@ def play_game(p1: List[int], p2: List[int]):
     return sum(i * c for i, c in enumerate(reversed(victor_deck), start=1))
 
 
-def play_recursive_game(p1: Tuple[int], p2: Tuple[int]):
-    previous_rounds: Set[Tuple[Tuple[int, ...], Tuple[int, ...]]] = set()
+def play_recursive_game(p1: tuple[int], p2: tuple[int]):
+    previous_rounds: set[tuple[tuple[int, ...], tuple[int, ...]]] = set()
     while p1 and p2:
         if (p1, p2) in previous_rounds:  # Recursion prevention
             return p1, tuple()

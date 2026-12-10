@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import List
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -22,7 +21,7 @@ class Card:
         return 2 ** (self.num_match() - 1) if self.num_match() else 0
 
 
-def part_two(card_list: List[Card]) -> int:
+def part_two(card_list: list[Card]) -> int:
     cards_we_have = {c.id: 1 for c in card_list}
     for i, card in enumerate(card_list, start=1):
         for j in range(1, card.num_match() + 1):

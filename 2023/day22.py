@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import List, NamedTuple, Set, Tuple
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -45,7 +45,7 @@ class Slab(NamedTuple):
                 one, two = two, one
         return cls(one, two, align)
 
-    def points(self) -> Set[Coord]:
+    def points(self) -> set[Coord]:
         if self.align == 0:
             return {Coord(n, self.one.y, self.one.z) for n in range(self.one.x, self.two.x + 1)}
         if self.align == 1:
@@ -53,7 +53,7 @@ class Slab(NamedTuple):
         if self.align == 2:
             return {Coord(self.one.x, self.one.y, n) for n in range(self.one.z, self.two.z + 1)}
 
-    def bottom_points(self) -> Set[Coord]:
+    def bottom_points(self) -> set[Coord]:
         if self.align == 2:
             return {Coord(self.one.x, self.one.y, self.one.z)}
         return self.points()
@@ -66,7 +66,7 @@ class Slab(NamedTuple):
         )
 
 
-def drop_bricks(bricks: List[Slab]) -> List[Slab]:
+def drop_bricks(bricks: list[Slab]) -> list[Slab]:
     bricks = sorted(bricks, key=lambda x: x.one.z)
     new_bricks = []
     minx, maxx = min(c.one.x for c in bricks), max(c.two.x for c in bricks)
@@ -94,7 +94,7 @@ def drop_bricks(bricks: List[Slab]) -> List[Slab]:
     return new_bricks
 
 
-def calc_dependencies(bricks: List[Slab]) -> Tuple[int, int]:
+def calc_dependencies(bricks: list[Slab]) -> tuple[int, int]:
     # Assuming bricks have already been dropped
     b_clouds = {b: b.points() for b in bricks}
     supports = {b: set() for b in bricks}
@@ -116,7 +116,7 @@ def calc_dependencies(bricks: List[Slab]) -> Tuple[int, int]:
     all_fall = 0
     for key_brick in claimed_bricks:
         removed = {key_brick}
-        to_proc = [b for b in supports[key_brick]]
+        to_proc = [*supports[key_brick]]
         while to_proc:
             brick = to_proc.pop(0)
             if all(b in removed for b in supporting[brick]):

@@ -1,6 +1,6 @@
 from math import prod
 from pathlib import Path
-from typing import Dict, List, NamedTuple, Optional, Tuple
+from typing import NamedTuple, Optional
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -9,20 +9,20 @@ PART_VARS = {"a", "m", "x", "s"}
 
 class Rule(NamedTuple):
     target: str
-    var: Optional[str] = None
-    op: Optional[str] = None
-    val: Optional[int] = None
+    var: str | None = None
+    op: str | None = None
+    val: int | None = None
 
 
 class PartR:
-    def __init__(self, items: Dict[str, range]):
+    def __init__(self, items: dict[str, range]):
         assert PART_VARS == items.keys()
         self._vars = items
 
     def possible(self):
         return prod(len(v) for v in self._vars.values())
 
-    def proc_ranges_lt(self, var: str, val: int) -> Tuple[Optional["PartR"], Optional["PartR"]]:
+    def proc_ranges_lt(self, var: str, val: int) -> tuple[Optional["PartR"], Optional["PartR"]]:
         range_in_question = self._vars[var]
         if range_in_question.start < val and range_in_question.stop - 1 < val:
             return self, None
@@ -37,7 +37,7 @@ class PartR:
             return target, self
         return None, self
 
-    def proc_ranges_gt(self, var: str, val: int) -> Tuple[Optional["PartR"], Optional["PartR"]]:
+    def proc_ranges_gt(self, var: str, val: int) -> tuple[Optional["PartR"], Optional["PartR"]]:
         range_in_question = self._vars[var]
         if range_in_question.start > val and range_in_question.stop - 1 > val:
             return self, None
@@ -52,7 +52,7 @@ class PartR:
             return target, self
         return None, self
 
-    def apply(self, rule: Rule) -> Tuple[Optional["PartR"], Optional["PartR"]]:
+    def apply(self, rule: Rule) -> tuple[Optional["PartR"], Optional["PartR"]]:
         if rule.op == "<":
             return self.proc_ranges_lt(rule.var, rule.val)
         return self.proc_ranges_gt(rule.var, rule.val)
@@ -70,7 +70,7 @@ class Workflow:
             cond, target = rulestr.split(":")
             self.rules.append(Rule(target, cond[0], cond[1], int(cond[2:])))
 
-    def find_target(self, part: Dict[str, int]):
+    def find_target(self, part: dict[str, int]):
         for rule in self.rules:
             if rule.var is None:
                 return rule.target
@@ -82,8 +82,8 @@ class Workflow:
                 if part_val > rule.val:
                     return rule.target
 
-    def process_ranges(self, part_ranges: List[PartR]) -> Dict[str, List[PartR]]:
-        destinations: Dict[str, List[PartR]] = {}
+    def process_ranges(self, part_ranges: list[PartR]) -> dict[str, list[PartR]]:
+        destinations: dict[str, list[PartR]] = {}
         for rule in self.rules:
             dest = [] if rule.target == "R" else destinations.setdefault(rule.target, [])
             if rule.var is None:
@@ -100,7 +100,7 @@ class Workflow:
         return destinations
 
 
-def part_one(workflows: List[Workflow], parts: List[Dict[str, int]]) -> int:
+def part_one(workflows: list[Workflow], parts: list[dict[str, int]]) -> int:
     workflow_dict = {w.name: w for w in workflows}
     accepted = []
     for part in parts:
@@ -112,10 +112,10 @@ def part_one(workflows: List[Workflow], parts: List[Dict[str, int]]) -> int:
     return sum(sum(p.values()) for p in accepted)
 
 
-def part_two(workflows: List[Workflow]) -> int:
+def part_two(workflows: list[Workflow]) -> int:
     workflow_dict = {w.name: w for w in workflows}
-    accepted: List[PartR] = []
-    to_proc: Dict[str, List[PartR]] = {"in": [PartR({l: range(1, 4001) for l in PART_VARS})]}
+    accepted: list[PartR] = []
+    to_proc: dict[str, list[PartR]] = {"in": [PartR({l: range(1, 4001) for l in PART_VARS})]}
     while to_proc:
         name, list_of_ranges = to_proc.popitem()
         target_part_ranges = workflow_dict[name].process_ranges(list_of_ranges)

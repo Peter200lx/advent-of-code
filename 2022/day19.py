@@ -1,7 +1,6 @@
 from collections import Counter
 from math import prod
 from pathlib import Path
-from typing import List, Dict, Optional, Set
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -12,8 +11,8 @@ P2_MINUTES = 32
 
 
 def req_met(
-    req: Dict[str, int], items: Counter[str, int]
-) -> Optional[Counter[str, int]]:
+    req: dict[str, int], items: Counter[str, int]
+) -> Counter[str, int] | None:
     reduced = items.copy()
     for item, cost in req.items():
         reduced[item] -= cost
@@ -26,7 +25,7 @@ class Blueprint:
     def __init__(self, in_str: str):
         id_blob, rest = in_str.split(": ")
         self.id = int(id_blob[-2:])
-        self.costs: Dict[str, Dict[str:int]] = {}
+        self.costs: dict[str, dict[str:int]] = {}
         for bot_str in reversed(rest.split(". ")):
             front, cost = bot_str.split(" costs ")
             _each, bot_type, _robot = front.split()
@@ -37,7 +36,7 @@ class Blueprint:
                 req_dict[req_type] = int(req_num)
             self.costs[bot_type] = req_dict
 
-        self.max_want: Dict[str, int] = {}
+        self.max_want: dict[str, int] = {}
         for req_dict in self.costs.values():
             for resource, cost in req_dict.items():
                 self.max_want[resource] = max(self.max_want.get(resource, 0), cost)
@@ -60,8 +59,8 @@ class Blueprint:
         self,
         items: Counter[str, int],
         bots: Counter[str, int],
-        ignored: Set[str],
-        cache: Optional[dict] = None,
+        ignored: set[str],
+        cache: dict | None = None,
         minutes: int = P1_MINUTES,
     ) -> int:
         if cache is None:
@@ -78,7 +77,7 @@ class Blueprint:
         )
         if key in cache:
             return cache[key]
-        tried: Set[str] = set()
+        tried: set[str] = set()
         for bot, requires in self.costs.items():
             if bot in ignored:
                 continue
@@ -101,7 +100,7 @@ class Blueprint:
         return cache[key]
 
 
-def part_1(blueprints: List[Blueprint]) -> int:
+def part_1(blueprints: list[Blueprint]) -> int:
     results = {
         b.id: b.run_dfs(Counter(), Counter((START_BOT,)), set()) for b in blueprints
     }
@@ -109,7 +108,7 @@ def part_1(blueprints: List[Blueprint]) -> int:
     return sum(i * c for i, c in results.items())
 
 
-def part_2(blueprints: List[Blueprint]) -> int:
+def part_2(blueprints: list[Blueprint]) -> int:
     blueprints = blueprints[:3]
     results = {}
     for b in blueprints:

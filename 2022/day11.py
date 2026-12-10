@@ -1,7 +1,6 @@
 import re
 import math
 from pathlib import Path
-from typing import Dict, List, Optional
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 RE_NUMS = re.compile(r"-?\d+")
@@ -21,14 +20,14 @@ class Monkey:
         self.div_by = int(RE_NUMS.findall(lines[3])[0])
         self.if_true = int(RE_NUMS.findall(lines[4])[0])
         self.if_false = int(RE_NUMS.findall(lines[5])[0])
-        self.items: List[int] = []
+        self.items: list[int] = []
         self.inspect_count = 0
 
     def reset(self):
         self.items = list(self.starting_items)
         self.inspect_count = 0
 
-    def turn(self, all_monkeys: Dict[int, "Monkey"], lcm: Optional[int]):
+    def turn(self, all_monkeys: dict[int, "Monkey"], lcm: int | None):
         for item in self.items:
             self.inspect_count += 1
             right = self.op_right or item
@@ -49,7 +48,7 @@ class Monkey:
         self.items = []
 
 
-def run_game(monkeys: Dict[int, Monkey], p2=False):
+def run_game(monkeys: dict[int, Monkey], p2=False):
     all(m.reset() for m in monkeys.values())
     lcm = math.lcm(*(m.div_by for m in monkeys.values())) if p2 else None
     for i in range(10_000 if p2 else 20):

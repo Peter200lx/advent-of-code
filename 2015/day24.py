@@ -2,7 +2,6 @@ import sys
 from functools import reduce
 from itertools import combinations
 from operator import mul
-from typing import Tuple, Set
 
 DATA = """1
 2
@@ -35,7 +34,7 @@ DATA = """1
 113"""
 
 
-def balance_total(remaining_packages: Set[int], balance_sum: int) -> bool:
+def balance_total(remaining_packages: set[int], balance_sum: int) -> bool:
     total = sum(remaining_packages)
     if total == balance_sum:
         return True
@@ -49,7 +48,7 @@ def balance_total(remaining_packages: Set[int], balance_sum: int) -> bool:
     return False
 
 
-def generate_even_mix(all_packages: Tuple[int], bucket_count: int = 3) -> int:
+def generate_even_mix(all_packages: tuple[int], bucket_count: int = 3) -> int:
     package_sums = sum(all_packages)
     assert package_sums % bucket_count == 0, "Package sum must be evenly divisible by bucket_count"
     per_bucket_target = package_sums // bucket_count

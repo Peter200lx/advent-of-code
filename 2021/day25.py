@@ -1,4 +1,4 @@
-from typing import Tuple, NamedTuple, Set
+from typing import NamedTuple
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
@@ -10,8 +10,8 @@ class Coord(NamedTuple):
 
 
 def step(
-    east_herd: Set[Coord], south_herd: Set[Coord], max_size: Coord
-) -> Tuple[Set[Coord], Set[Coord]]:
+    east_herd: set[Coord], south_herd: set[Coord], max_size: Coord
+) -> tuple[set[Coord], set[Coord]]:
     all_points = east_herd | south_herd
     east_herd = {
         Coord(*t) if (t := ((c.x + 1) % max_size.x, c.y)) not in all_points else c
@@ -25,7 +25,7 @@ def step(
     return east_herd, south_herd
 
 
-def solve(east_herd: Set[Coord], south_herd: Set[Coord]) -> int:
+def solve(east_herd: set[Coord], south_herd: set[Coord]) -> int:
     maxx = max(max(c.x for c in south_herd), max(c.x for c in east_herd))
     maxy = max(max(c.y for c in south_herd), max(c.y for c in east_herd))
     max_size = Coord(maxx + 1, maxy + 1)

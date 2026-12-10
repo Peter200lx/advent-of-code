@@ -1,7 +1,7 @@
 import string
 from collections import deque
 from pathlib import Path
-from typing import NamedTuple, List, Dict, Tuple
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -24,11 +24,11 @@ ADJACENT = {
 
 class Warp(NamedTuple):
     name: str
-    down_points: List[Point]
-    up_points: List[Point]
+    down_points: list[Point]
+    up_points: list[Point]
 
 
-def find_warps(maze_lines: List[str]) -> Dict[str, Warp]:
+def find_warps(maze_lines: list[str]) -> dict[str, Warp]:
     width = len(maze_lines[3])
     height = len(maze_lines)
     warps = {}
@@ -55,10 +55,10 @@ def find_warps(maze_lines: List[str]) -> Dict[str, Warp]:
     return warps
 
 
-JUMP_DICT = Dict[Point, Tuple[str, Point]]
+JUMP_DICT = dict[Point, tuple[str, Point]]
 
 
-def map_warps(warps: Dict[str, Warp]) -> Tuple[Point, Point, JUMP_DICT, JUMP_DICT]:
+def map_warps(warps: dict[str, Warp]) -> tuple[Point, Point, JUMP_DICT, JUMP_DICT]:
     start = None
     end = None
     jump_up = {}
@@ -79,7 +79,7 @@ def map_warps(warps: Dict[str, Warp]) -> Tuple[Point, Point, JUMP_DICT, JUMP_DIC
     return start, end, jump_up, jump_down
 
 
-def run_maze(maze: List[str], warps: Dict[str, Warp], part_1: bool = True) -> int:
+def run_maze(maze: list[str], warps: dict[str, Warp], part_1: bool = True) -> int:
     start, end, jump_up, jump_down = map_warps(warps)
     mapping_points = deque()
     mapping_points.append((start, 0, ""))

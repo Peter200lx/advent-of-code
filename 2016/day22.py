@@ -2,13 +2,13 @@ import heapq
 import re
 from itertools import permutations
 from pathlib import Path
-from typing import List, Dict, Tuple, Iterable, Optional
+from collections.abc import Iterable
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 PARSE_RE = re.compile(r".dev.grid.node-x(?P<x>\d+)-y(?P<y>\d+)\s+(?P<size>\d+)T\s+(?P<used>\d+)T\s+(?P<avail>\d+)T.*")
 
-Point = Tuple[int, int]
+Point = tuple[int, int]
 
 
 class Machine:
@@ -38,7 +38,7 @@ class Machine:
         return "`"
 
 
-def parse_input(in_str: str) -> Dict[Point, Machine]:
+def parse_input(in_str: str) -> dict[Point, Machine]:
     machines = {}
     for line in in_str.split("\n"):
         match = PARSE_RE.match(line)
@@ -48,7 +48,7 @@ def parse_input(in_str: str) -> Dict[Point, Machine]:
     return machines
 
 
-def viable_pairs(machines: Dict[Point, Machine]) -> int:
+def viable_pairs(machines: dict[Point, Machine]) -> int:
     count = 0
     for comb in permutations(machines.values(), 2):
         a, b = comb
@@ -57,7 +57,7 @@ def viable_pairs(machines: Dict[Point, Machine]) -> int:
     return count
 
 
-def print_grid(machines: Dict[Point, Machine]):
+def print_grid(machines: dict[Point, Machine]):
     maxx = max(x for x, y in machines) + 1
     maxy = max(y for x, y in machines) + 1
     for y in range(maxy):
@@ -69,9 +69,9 @@ def _dirs(loc: Point) -> Iterable[Point]:
         yield loc[0] + point[0], loc[1] + point[1]
 
 
-def find_path(machines: Dict[Point, Machine], start: Point, target: Point) -> List[Point]:
-    breadth_first: List[Tuple[int, Point]] = [(0, start)]
-    rev_map: Dict[Point, Optional[Point]] = {start: None}
+def find_path(machines: dict[Point, Machine], start: Point, target: Point) -> list[Point]:
+    breadth_first: list[tuple[int, Point]] = [(0, start)]
+    rev_map: dict[Point, Point | None] = {start: None}
     while breadth_first:
         prio, loc = heapq.heappop(breadth_first)
         for newloc in _dirs(loc):
@@ -90,13 +90,13 @@ def find_path(machines: Dict[Point, Machine], start: Point, target: Point) -> Li
     raise NotImplementedError
 
 
-def find_empty(machines: Dict[Point, Machine]) -> Point:
+def find_empty(machines: dict[Point, Machine]) -> Point:
     for m in machines.values():
         if m.is_empty():
             return m.id
 
 
-def solve_grid(machines: Dict[Point, Machine]):
+def solve_grid(machines: dict[Point, Machine]):
     start = (0, 0)
     goal = (max(x for x, y in machines), 0)
     machines[goal].goal = True

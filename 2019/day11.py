@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import NamedTuple, Dict, List
+from typing import NamedTuple
 
 from processor import Processor
 
@@ -29,7 +29,7 @@ TURN_DB = {
 }
 
 
-def run_bot(program: List[int], part2: bool = False) -> Dict[Point, int]:
+def run_bot(program: list[int], part2: bool = False) -> dict[Point, int]:
     running_bot = Processor(program).run_on_output_generator(output_batch=2)
     next(running_bot)  # Prime the pump to the first yield for .send( below
     location = Point(0, 0)
@@ -46,7 +46,7 @@ def run_bot(program: List[int], part2: bool = False) -> Dict[Point, int]:
         return hull
 
 
-def print_hull(hull: Dict[Point, int]) -> None:
+def print_hull(hull: dict[Point, int]) -> None:
     miny = min(p.y for p in hull)
     maxy = max(p.y for p in hull)
     minx = min(p.x for p in hull)

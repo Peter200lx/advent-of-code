@@ -84,7 +84,7 @@ if __name__ == "__main__":
     p1_list = int_list[:]
     for _ in range(100):
         p1_list = run_phase_slicing(p1_list)
-    print("".join((str(i) for i in p1_list[:8])))
+    print("".join(str(i) for i in p1_list[:8]))
 
     offset = int("".join(str(i) for i in int_list[:7]))
     insane_list = int_list * 10_000
@@ -98,4 +98,4 @@ if __name__ == "__main__":
         # insane_list = run_phase_slicing_p2(insane_list, offset)
         # Ended up using magic logic found on reddit
         insane_list = magic_logic(insane_list)
-    print("".join((str(i) for i in insane_list[:8])))
+    print("".join(str(i) for i in insane_list[:8]))

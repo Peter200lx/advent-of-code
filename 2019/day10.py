@@ -1,6 +1,7 @@
 import math
 from pathlib import Path
-from typing import NamedTuple, List, Tuple, Dict, Iterator
+from typing import NamedTuple
+from collections.abc import Iterator
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -41,7 +42,7 @@ class Point(NamedTuple):
             return second
 
 
-def generate_asteroid_points(ast_field: List[List[int]]) -> Iterator[Point]:
+def generate_asteroid_points(ast_field: list[list[int]]) -> Iterator[Point]:
     height, width = (len(ast_field), len(ast_field[0]))
     for y in range(height):
         for x in range(width):
@@ -50,8 +51,8 @@ def generate_asteroid_points(ast_field: List[List[int]]) -> Iterator[Point]:
 
 
 def build_in_view_set(
-    ast_field: List[List[int]],
-) -> Tuple[int, Point, Dict[Vector, Point]]:
+    ast_field: list[list[int]],
+) -> tuple[int, Point, dict[Vector, Point]]:
     asteroids = set(generate_asteroid_points(ast_field))
     max_detected = (0, Point(0, 0), {})
     for location in asteroids:

@@ -1,10 +1,9 @@
 from pathlib import Path
-from typing import List
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
-def solve_line(nums: List[int]) -> int:
+def solve_line(nums: list[int]) -> int:
     deltas = [nums[i] - nums[i - 1] for i in range(1, len(nums))]
     if all(n == 0 for n in deltas):
         return 0

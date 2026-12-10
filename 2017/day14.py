@@ -1,5 +1,3 @@
-from typing import List
-
 import numpy as np
 from scipy.ndimage import label
 
@@ -9,11 +7,11 @@ DATA = "ljoxqyyw"
 EXAMPLE_DATA = "flqrgnkx"
 
 
-def build_array(seed: str) -> List[List[int]]:
+def build_array(seed: str) -> list[list[int]]:
     rows = []
     for i in range(128):
         row_seed = [ord(i) for i in (seed + "-" + str(i))] + SALT
-        knot_list = [i for i in range(256)]
+        knot_list = [*range(256)]
         part_two(knot_list, row_seed)
         row_str = "".join([f"{int(c, 16):04b}" for c in get_hash_str(knot_list)])
         int_list = [1 if c == "1" else 0 for c in row_str]
@@ -21,7 +19,7 @@ def build_array(seed: str) -> List[List[int]]:
     return rows
 
 
-def part_1(disk: List[List[int]]) -> int:
+def part_1(disk: list[list[int]]) -> int:
     sum_bits = 0
     for row in disk:
         bin_sum = sum(row)
@@ -31,7 +29,7 @@ def part_1(disk: List[List[int]]) -> int:
     return sum_bits
 
 
-def part_2(disk: List[List[int]]) -> int:
+def part_2(disk: list[list[int]]) -> int:
     nparray = np.array(disk)
     print(nparray)
     labeled_array, count = label(nparray)

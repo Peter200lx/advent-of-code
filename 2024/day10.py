@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import NamedTuple, Optional
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -38,7 +38,7 @@ class Map:
         for y in range(self.size.y):
             print("".join(f"{self.locs[(x, y)]}" for x in range(self.size.x)))
 
-    def score(self, cur: Coord, seen_locs: Optional[set[Coord]]) -> int:
+    def score(self, cur: Coord, seen_locs: set[Coord] | None) -> int:
         cur_val = self.locs[cur]
         if isinstance(seen_locs, set):
             if cur in seen_locs:

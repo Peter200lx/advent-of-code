@@ -1,11 +1,10 @@
 import itertools
 from pathlib import Path
-from typing import List
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
-def calc_needed_paper(dimen: List[int]) -> int:
+def calc_needed_paper(dimen: list[int]) -> int:
     # Calculation required dimen to be pre-sorted
     assert len(dimen) > 2
     additional = dimen[0] * dimen[1]
@@ -14,7 +13,7 @@ def calc_needed_paper(dimen: List[int]) -> int:
     return area + additional
 
 
-def calc_needed_ribbon(dimen: List[int]) -> int:
+def calc_needed_ribbon(dimen: list[int]) -> int:
     # Calculation required dimen to be pre-sorted
     assert len(dimen) > 2
     length = 2 * (dimen[0] + dimen[1])

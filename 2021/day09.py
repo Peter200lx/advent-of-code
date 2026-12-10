@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from math import prod
 from pathlib import Path
-from typing import List, Dict, NamedTuple, Set
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -27,7 +27,7 @@ class Square:
     coord: Coord
     num: int
 
-    def part1(self, floor: Dict[Coord, "Square"]) -> int:
+    def part1(self, floor: dict[Coord, "Square"]) -> int:
         for rel in ADJACENT:
             sq = floor.get(self.coord + rel)
             other_n = sq.num if sq else 99
@@ -36,9 +36,9 @@ class Square:
         return self.num + 1
 
 
-def part2(floor: Dict[Coord, Square]) -> int:
+def part2(floor: dict[Coord, Square]) -> int:
     possible_spots = {sq.coord for sq in floor.values() if sq.num != 9}
-    known_groups: List[Set[Coord]] = []
+    known_groups: list[set[Coord]] = []
     while possible_spots:
         start = possible_spots.pop()
         known_groups.append({start})

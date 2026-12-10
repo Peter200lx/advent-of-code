@@ -1,6 +1,5 @@
 from math import prod
 from pathlib import Path
-from typing import Dict
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -16,10 +15,10 @@ class Game:
             for r in rounds.split("; ")
         ]
 
-    def possible(self, req: Dict[str, int]) -> bool:
+    def possible(self, req: dict[str, int]) -> bool:
         return not any(turn.get(color, 0) > n for color, n in req.items() for turn in self.rounds)
 
-    def req(self) -> Dict[str, int]:
+    def req(self) -> dict[str, int]:
         totals = {"red": 0, "green": 0, "blue": 0}
         for turn in self.rounds:
             for color in totals:

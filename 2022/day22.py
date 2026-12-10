@@ -1,6 +1,6 @@
 import re
 from pathlib import Path
-from typing import List, NamedTuple, Tuple, Dict, Union
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -21,7 +21,7 @@ FACE_STR = [">", "v", "<", "^"]
 MAP_STR = [".", "#"]
 
 
-def parse(raw_str: str) -> Tuple[Dict[Pos, int], List[Union[str, int]]]:
+def parse(raw_str: str) -> tuple[dict[Pos, int], list[str | int]]:
     map_str, inst_str = raw_str.split("\n\n")
     cloud = {}
     for y, line in enumerate(map_str.split("\n")):
@@ -43,7 +43,7 @@ def parse(raw_str: str) -> Tuple[Dict[Pos, int], List[Union[str, int]]]:
     return cloud, inst
 
 
-def find_wrap(cloud: Dict[Pos, int], point: Pos, facing: int) -> Pos:
+def find_wrap(cloud: dict[Pos, int], point: Pos, facing: int) -> Pos:
     if facing == 0:  # right
         return Pos(min(p.x for p in cloud if p.y == point.y), point.y)
     elif facing == 1:  # down
@@ -54,7 +54,7 @@ def find_wrap(cloud: Dict[Pos, int], point: Pos, facing: int) -> Pos:
         return Pos(point.x, max(p.y for p in cloud if p.x == point.x))
 
 
-def print_path(cloud: Dict[Pos, int], path: Dict[Pos, int]):
+def print_path(cloud: dict[Pos, int], path: dict[Pos, int]):
     min_x, max_x = min(p.x for p in cloud), max(p.x for p in cloud)
     min_y, max_y = min(p.y for p in cloud), max(p.y for p in cloud)
     for y in range(min_y, max_y + 1):
@@ -71,7 +71,7 @@ def print_path(cloud: Dict[Pos, int], path: Dict[Pos, int]):
         )
 
 
-def part_1(cloud: Dict[Pos, int], inst: List[Union[str, int]]) -> int:
+def part_1(cloud: dict[Pos, int], inst: list[str | int]) -> int:
     path = {}
     cur_point = Pos(min(p.x for p in cloud if p.y == 0), 0)
     cur_face = 0
@@ -101,7 +101,7 @@ def part_1(cloud: Dict[Pos, int], inst: List[Union[str, int]]) -> int:
     return (cur_point.y + 1) * 1000 + (cur_point.x + 1) * 4 + cur_face
 
 
-def find_wrap_cube(point: Pos, facing: int) -> Tuple[Pos, int]:
+def find_wrap_cube(point: Pos, facing: int) -> tuple[Pos, int]:
     if point.x in range(50, 100) and point.y < 0 and facing == 3:  #       ._.    A
         return Pos(x=0, y=point.x + 100), 0
     elif point.x in range(100, 150) and point.y < 0 and facing == 3:  #    .._    B
@@ -156,7 +156,7 @@ def test_find_wrap_cube():
         assert find_wrap_cube(p + FACING[2], 2) == (Pos(0, i + 100), 0)
 
 
-def part_2(cloud: Dict[Pos, int], inst: List[Union[str, int]]) -> int:
+def part_2(cloud: dict[Pos, int], inst: list[str | int]) -> int:
     path = {}
     cur_point = Pos(min(p.x for p in cloud if p.y == 0), 0)
     cur_face = 0

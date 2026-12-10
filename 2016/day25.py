@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import List, Union
 
 import day12
 
@@ -24,7 +23,7 @@ def fast_simulate(a: int, b: int, c: int) -> bool:
                 return True
 
 
-def find_signal(program: List[List[Union[str, int]]]):
+def find_signal(program: list[list[str | int]]):
     c = program[1][1]
     b = program[2][1]
     for i in range(999999):

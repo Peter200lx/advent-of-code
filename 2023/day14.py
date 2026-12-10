@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import NamedTuple, Tuple, Set
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -25,31 +25,31 @@ class Floor:
         }
         self.max = Coord(max(c.x for c in self.rocks), max(c.y for c in self.rocks))
 
-    def roll_rock_north(self, rocks: Set[Coord], loc: Coord):
+    def roll_rock_north(self, rocks: set[Coord], loc: Coord):
         for y in range(loc.y - 1, -1, -1):
             if (loc.x, y) in rocks or (loc.x, y) in self.walls:
                 return y + 1
         return 0
 
-    def roll_rock_south(self, rocks: Set[Coord], loc: Coord):
+    def roll_rock_south(self, rocks: set[Coord], loc: Coord):
         for y in range(loc.y + 1, self.max.y + 1):
             if (loc.x, y) in rocks or (loc.x, y) in self.walls:
                 return y - 1
         return self.max.y
 
-    def roll_rock_west(self, rocks: Set[Coord], loc: Coord):
+    def roll_rock_west(self, rocks: set[Coord], loc: Coord):
         for x in range(loc.x - 1, -1, -1):
             if (x, loc.y) in rocks or (x, loc.y) in self.walls:
                 return x + 1
         return 0
 
-    def roll_rock_east(self, rocks: Set[Coord], loc: Coord):
+    def roll_rock_east(self, rocks: set[Coord], loc: Coord):
         for x in range(loc.x + 1, self.max.x + 1):
             if (x, loc.y) in rocks or (x, loc.y) in self.walls:
                 return x - 1
         return self.max.x
 
-    def roll_north(self, rocks: Set[Coord]):
+    def roll_north(self, rocks: set[Coord]):
         to_move = sorted(rocks, key=lambda c: c.y)
         for rock in to_move:
             new_y = self.roll_rock_north(rocks, rock)
@@ -58,7 +58,7 @@ class Floor:
                 rocks.add(Coord(rock.x, new_y))
         return rocks
 
-    def roll_south(self, rocks: Set[Coord]):
+    def roll_south(self, rocks: set[Coord]):
         to_move = sorted(rocks, key=lambda c: c.y, reverse=True)
         for rock in to_move:
             new_y = self.roll_rock_south(rocks, rock)
@@ -67,7 +67,7 @@ class Floor:
                 rocks.add(Coord(rock.x, new_y))
         return rocks
 
-    def roll_west(self, rocks: Set[Coord]):
+    def roll_west(self, rocks: set[Coord]):
         to_move = sorted(rocks, key=lambda c: c.x)
         for rock in to_move:
             new_x = self.roll_rock_west(rocks, rock)
@@ -76,7 +76,7 @@ class Floor:
                 rocks.add(Coord(new_x, rock.y))
         return rocks
 
-    def roll_east(self, rocks: Set[Coord]):
+    def roll_east(self, rocks: set[Coord]):
         to_move = sorted(rocks, key=lambda c: c.x, reverse=True)
         for rock in to_move:
             new_x = self.roll_rock_east(rocks, rock)
@@ -85,13 +85,13 @@ class Floor:
                 rocks.add(Coord(new_x, rock.y))
         return rocks
 
-    def spin_cycle(self, rocks: Set[Coord]) -> Set[Coord]:
+    def spin_cycle(self, rocks: set[Coord]) -> set[Coord]:
         rocks = self.roll_north(rocks)
         rocks = self.roll_west(rocks)
         rocks = self.roll_south(rocks)
         return self.roll_east(rocks)
 
-    def value(self, rocks: Set[Coord]) -> int:
+    def value(self, rocks: set[Coord]) -> int:
         value = 0
         for y in range(self.max.y + 1):
             value += (self.max.y - y + 1) * sum(1 for c in rocks if c.y == y)
@@ -101,7 +101,7 @@ class Floor:
         new_rocks = self.roll_north(set(self.rocks))
         return self.value(new_rocks)
 
-    def keyify(self, rocks: Set[Coord]) -> Tuple[Coord, ...]:
+    def keyify(self, rocks: set[Coord]) -> tuple[Coord, ...]:
         return tuple(sorted(rocks))
 
     def part_two(self) -> int:

@@ -1,6 +1,6 @@
 from math import prod
 from pathlib import Path
-from typing import List, Tuple, Set, Optional
+from typing import Optional
 
 import numpy as np
 
@@ -38,8 +38,8 @@ class Camera:
     id: int
     full_pixels: np.ndarray
     last_row: int
-    edge_hashes: Set[Tuple[bool, ...]]
-    edge_neighbors: List["Camera"]
+    edge_hashes: set[tuple[bool, ...]]
+    edge_neighbors: list["Camera"]
 
     def __init__(self, raw_input: str):
         camid, *lines = raw_input.split("\n")
@@ -76,7 +76,7 @@ class Camera:
     def actual_pixels(self) -> np.ndarray:
         return self.full_pixels[1 : self.last_row, 1 : self.last_row]
 
-    def fill_out_neighbors(self, other_cameras: List["Camera"]):
+    def fill_out_neighbors(self, other_cameras: list["Camera"]):
         self.edge_neighbors = [cam for cam in other_cameras if cam.id != self.id and cam.edge_hashes & self.edge_hashes]
 
     def _rotate_90(self):
@@ -111,13 +111,13 @@ class Camera:
         return f"Camera({self.id}, {[n.id for n in self.edge_neighbors]})"
 
 
-def multiply_corner_ids(cameras: List[Camera]) -> int:
+def multiply_corner_ids(cameras: list[Camera]) -> int:
     corner_cams = [cam for cam in cameras if len(cam.edge_neighbors) == 2]
     assert len(corner_cams) == 4, "Should only be 4 corners"
     return prod(cam.id for cam in corner_cams)
 
 
-def build_grid(cameras: List[Camera]) -> np.ndarray:
+def build_grid(cameras: list[Camera]) -> np.ndarray:
     a_corner = next(cam for cam in cameras if len(cam.edge_neighbors) == 2)
     a_corner.corner_rotate_to_be_top_left()
     row_start = a_corner

@@ -1,5 +1,4 @@
 import re
-from typing import List, Set
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
@@ -15,7 +14,7 @@ EXAMPLE_DATA = """0 <-> 2
 6 <-> 4, 5"""
 
 
-def build_pipe_set_list(data: str) -> List[Set[int]]:
+def build_pipe_set_list(data: str) -> list[set[int]]:
     pipe_set_list = []
     for line in data.split("\n"):
         current, targets = PIPE_REGEX.findall(line)[0]

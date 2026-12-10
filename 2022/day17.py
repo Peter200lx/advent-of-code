@@ -1,5 +1,6 @@
 from pathlib import Path
-from typing import List, NamedTuple, Set, Optional, Iterable, Iterator, Dict, Tuple
+from typing import NamedTuple
+from collections.abc import Iterator
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -30,7 +31,7 @@ class Pos(NamedTuple):
         return Pos(self.x + other.x, self.y + other.y)
 
 
-def parse_rocks(rocks_str: str) -> List[List[Pos]]:
+def parse_rocks(rocks_str: str) -> list[list[Pos]]:
     rocks = []
     for rock_str in rocks_str.split("\n\n"):
         rock = []
@@ -58,12 +59,12 @@ def wind_gen(wind: str) -> Iterator[Pos]:
             yield WINDDIR[c]
 
 
-def rock_gen(rocks: List[List[Pos]]) -> Iterator[List[Pos]]:
+def rock_gen(rocks: list[list[Pos]]) -> Iterator[list[Pos]]:
     while True:
         yield from rocks
 
 
-def print_column(locked_rocks: Set[Pos], cur_rock: List[Pos]):
+def print_column(locked_rocks: set[Pos], cur_rock: list[Pos]):
     cur_rock = set(cur_rock)
     y_top = min(p.y for p in cur_rock)
     for y in range(y_top, 0):
@@ -78,10 +79,10 @@ def print_column(locked_rocks: Set[Pos], cur_rock: List[Pos]):
     print("+-------+")
 
 
-def part_1(wind: str, rocks: List[List[Pos]], rock_count: int = P1_ROCK_COUNT):
+def part_1(wind: str, rocks: list[list[Pos]], rock_count: int = P1_ROCK_COUNT):
     wind_iter = wind_gen(wind)
     rock_iter = rock_gen(rocks)
-    locked_rocks: Set[Pos] = set()
+    locked_rocks: set[Pos] = set()
     y_top = 0
     for i in range(rock_count):
         cur_rock = next(rock_iter)
@@ -105,14 +106,14 @@ def part_1(wind: str, rocks: List[List[Pos]], rock_count: int = P1_ROCK_COUNT):
     return -y_top
 
 
-def part_2(wind: str, rocks: List[List[Pos]], rock_count: int):
+def part_2(wind: str, rocks: list[list[Pos]], rock_count: int):
     repeat_len = len(wind) * len(rocks)
     wind_iter = wind_gen(wind)
     rock_iter = rock_gen(rocks)
-    locked_rocks: Set[Pos] = set()
+    locked_rocks: set[Pos] = set()
     y_top = 0
-    height_list: List[int] = []
-    delta_snapshots: Dict[Tuple[int, ...], Tuple[int, int]] = {}
+    height_list: list[int] = []
+    delta_snapshots: dict[tuple[int, ...], tuple[int, int]] = {}
     checked_length = 1
     for i in range(rock_count):
         cur_rock = next(rock_iter)

@@ -1,18 +1,17 @@
 import heapq
 from pathlib import Path
-from typing import List
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
-def p2_find_value(grid: List[List[int]], x: int, y: int) -> int:
+def p2_find_value(grid: list[list[int]], x: int, y: int) -> int:
     size_x, size_y = len(grid[-1]), len(grid)
     raw_value = grid[y % size_y][x % size_x]
     raw_value += x // size_x + y // size_y
     return raw_value - 9 if raw_value > 9 else raw_value
 
 
-def find_paths_from_start(grid: List[List[int]], p2: bool = False) -> int:
+def find_paths_from_start(grid: list[list[int]], p2: bool = False) -> int:
     heap = []
     heapq.heappush(heap, (0, (0, 0)))
     coord_cost = {}

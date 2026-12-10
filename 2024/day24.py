@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import Optional
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -116,7 +115,7 @@ def read_int(wires: list[Wire]):
     return int("".join(str(int(w.state)) for w in wires), 2)
 
 
-def print_next_failure(sorted_wires, x_wires, y_wires, z_wires) -> Optional[int]:
+def print_next_failure(sorted_wires, x_wires, y_wires, z_wires) -> int | None:
     for i in range(1, len(x_wires)):
         for x, y in ((2**i, 0), (0, 2**i), (2**i, 2**i)):
             reset_wires(sorted_wires)

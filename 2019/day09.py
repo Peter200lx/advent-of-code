@@ -1,6 +1,5 @@
 from collections import defaultdict
 from pathlib import Path
-from typing import List, Tuple
 
 from day05 import D5Processor, ParamTypes
 
@@ -8,7 +7,7 @@ INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
 class D9Processor(D5Processor):
-    def __init__(self, program: List[int]):
+    def __init__(self, program: list[int]):
         self.memory = defaultdict(int, enumerate(program))
         self.mapping = {
             1: self.op_add,
@@ -26,7 +25,7 @@ class D9Processor(D5Processor):
         self.output = []
         self.rel_base = 0
 
-    def _parse_modes(self, ip: int, opcodes: Tuple[ParamTypes, ...]) -> List[int]:
+    def _parse_modes(self, ip: int, opcodes: tuple[ParamTypes, ...]) -> list[int]:
         op = self.memory[ip]
         params = []
         for i, optype in enumerate(opcodes[1:]):

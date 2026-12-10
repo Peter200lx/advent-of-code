@@ -1,6 +1,5 @@
 from ast import literal_eval
 from pathlib import Path
-from typing import List, Optional
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -10,7 +9,7 @@ DIVIDER_PACKETS = [
 ]
 
 
-def compare(left, right) -> Optional[bool]:
+def compare(left, right) -> bool | None:
     if isinstance(left, int) and isinstance(right, int):
         if left == right:
             return None
@@ -34,7 +33,7 @@ def compare(left, right) -> Optional[bool]:
     raise NotImplementedError
 
 
-def parse(data: List[List[str]]) -> int:
+def parse(data: list[list[str]]) -> int:
     valid_pairs = []
     for i, (left_str, right_str) in enumerate(data, start=1):
         if compare(literal_eval(left_str), literal_eval(right_str)):
@@ -50,7 +49,7 @@ class Comparable:
         return compare(self.obj, other.obj)
 
 
-def full_sort(data: List[List[str]]) -> int:
+def full_sort(data: list[list[str]]) -> int:
     parsed_data = [literal_eval(item) for pair in data for item in pair]
     parsed_data.extend(DIVIDER_PACKETS)
     parsed_data.sort(key=lambda x: Comparable(x))

@@ -1,6 +1,6 @@
 import heapq
 from pathlib import Path
-from typing import List, Tuple, NamedTuple, Dict
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -32,9 +32,9 @@ def parse_input(instr: str):
     return start, end, ground
 
 
-def find_path(end: Pos, ground: Dict[Pos, int]) -> Dict[Pos, int]:
-    prio_queue: List[Tuple[int, Pos]] = [(0, end)]
-    cost_to_point: Dict[Pos, int] = {end: 0}
+def find_path(end: Pos, ground: dict[Pos, int]) -> dict[Pos, int]:
+    prio_queue: list[tuple[int, Pos]] = [(0, end)]
+    cost_to_point: dict[Pos, int] = {end: 0}
     while prio_queue:
         depth, last_point = heapq.heappop(prio_queue)
         for direc in DIR_MOVES:

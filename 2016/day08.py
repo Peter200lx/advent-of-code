@@ -53,7 +53,7 @@ def rotate_rect(disp, rc: str, selector: str, _, num: str) -> None:
 def run_example(data):
     disp = np.zeros((3, 7), dtype=np.uint8)
     print(disp)
-    instructions = [[word for word in line.split()] for line in data.split("\n")]
+    instructions = [[*line.split()] for line in data.split("\n")]
     for inst in instructions:
         cmd_map[inst[0]](disp, *inst[1:])
         print(disp)
@@ -69,7 +69,7 @@ def disp_print(disp):
 
 if __name__ == "__main__":
     DATA = INPUT_FILE.read_text().strip()
-    INSTRUCTIONS = [[word for word in line.split()] for line in DATA.split("\n")]
+    INSTRUCTIONS = [[*line.split()] for line in DATA.split("\n")]
 
     # run_example(example_data)
 

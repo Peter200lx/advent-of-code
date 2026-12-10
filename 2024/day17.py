@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import Optional
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -32,7 +31,7 @@ class Comp:
     def bst(self, val: int):
         self.b = self._calc_combo(val) % 8
 
-    def jnz(self, val: int) -> Optional[int]:
+    def jnz(self, val: int) -> int | None:
         if self.a != 0:
             return val
 

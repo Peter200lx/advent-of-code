@@ -1,13 +1,13 @@
 from enum import Enum
 from pathlib import Path
-from typing import NamedTuple, Union, Dict, List, Optional
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
 class Slice(NamedTuple):
-    y: Union[range, int]
-    x: Union[range, int]
+    y: range | int
+    x: range | int
 
     def gen(self):
         if isinstance(self.y, int) and isinstance(self.x, range):
@@ -65,12 +65,10 @@ def parse_input(data_blob):
             max_y = max(max_y, start_y, end_y)
             if start_x == end_x:
                 data_list.append(
-                    (
                         Slice(
                             y=range(min(start_y, end_y), max(start_y, end_y) + 1),
                             x=end_x,
                         )
-                    )
                 )
             elif start_y == end_y:
                 data_list.append(
@@ -82,9 +80,9 @@ def parse_input(data_blob):
 
 
 class Field:
-    def __init__(self, scan_list: List[Slice], frange: Range, source: Coord):
+    def __init__(self, scan_list: list[Slice], frange: Range, source: Coord):
         self.range = frange
-        self.point_cloud: Dict[Coord, FieldTypes] = {}
+        self.point_cloud: dict[Coord, FieldTypes] = {}
         for scan in scan_list:
             for point in scan.gen():
                 self.point_cloud[point] = FieldTypes.ROCK
@@ -109,7 +107,7 @@ class Field:
     def loc_type(self, loc: Coord) -> FieldTypes:
         return self.point_cloud.get(loc, FieldTypes.EMPTY)
 
-    def drop_sand(self, loc: Coord) -> Optional[Coord]:
+    def drop_sand(self, loc: Coord) -> Coord | None:
         if loc not in self.falling_sand:
             self.falling_sand.add(loc)
         below_loc = Coord(loc.y + 1, loc.x)

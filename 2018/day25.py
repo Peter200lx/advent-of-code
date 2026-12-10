@@ -1,6 +1,5 @@
 import re
 from collections import defaultdict, namedtuple
-from typing import List, Set
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
@@ -10,7 +9,7 @@ RE_NUMS = re.compile(r"-?\d+")
 Coord = namedtuple("Coord", ["x", "y", "z", "t"])
 
 
-def parse_input(instructions: str) -> List[Coord]:
+def parse_input(instructions: str) -> list[Coord]:
     points = []
     for line in instructions.strip().split("\n"):
         points.append(Coord(*list(map(int, RE_NUMS.findall(line)))))
@@ -21,7 +20,7 @@ def calc_distance(loc1: Coord, loc2: Coord) -> int:
     return abs(loc1.x - loc2.x) + abs(loc1.y - loc2.y) + abs(loc1.z - loc2.z) + abs(loc1.t - loc2.t)
 
 
-def part_1(list_o_stars: List[Coord]) -> List[Set[Coord]]:
+def part_1(list_o_stars: list[Coord]) -> list[set[Coord]]:
     stars_within_range = defaultdict(set)
     for i, star1 in enumerate(list_o_stars):
         for star2 in list_o_stars[i + 1 :]:

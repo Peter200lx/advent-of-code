@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import NamedTuple, Dict, Set
+from typing import NamedTuple
 
 try:
     from rich.progress import track
@@ -15,7 +15,7 @@ class Coord(NamedTuple):
     y: int
 
 
-def step(grid: Set[Coord], enhance: Dict[int, bool], depth=0):
+def step(grid: set[Coord], enhance: dict[int, bool], depth=0):
     new_grid = set()
     minx, maxx = min(p.x for p in grid), max(p.x for p in grid)
     miny, maxy = min(p.y for p in grid), max(p.y for p in grid)
@@ -37,7 +37,7 @@ def step(grid: Set[Coord], enhance: Dict[int, bool], depth=0):
     return new_grid
 
 
-def solve(grid: Set[Coord], enhance: Dict[int, bool]):
+def solve(grid: set[Coord], enhance: dict[int, bool]):
     for i in track(range(50)):
         grid = step(grid, enhance, depth=i)
         if i == 1:

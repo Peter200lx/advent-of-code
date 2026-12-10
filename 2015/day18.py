@@ -1,6 +1,6 @@
 from collections import defaultdict
 from pathlib import Path
-from typing import NamedTuple, Set
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -20,7 +20,7 @@ NEIGHBORS = {Point(x, y) for x in range(-1, 2) for y in range(-1, 2) if (x, y) !
 STUCK_CORNERS = {Point(0, 0), Point(0, 99), Point(99, 0), Point(99, 99)}
 
 
-def parse_input(input_text: str) -> Set[Point]:
+def parse_input(input_text: str) -> set[Point]:
     points = set()
     for y, line in enumerate(input_text.split("\n")):
         for x, c in enumerate(line):
@@ -37,7 +37,7 @@ def next_state(is_on: bool, neighbor_count: int):
     return False
 
 
-def run_loops(start: Set[Point], num_iterations: int = 100, part_2: bool = False) -> Set[Point]:
+def run_loops(start: set[Point], num_iterations: int = 100, part_2: bool = False) -> set[Point]:
     cur = start
     for _ in range(num_iterations):
         neighbor_counts = defaultdict(int)

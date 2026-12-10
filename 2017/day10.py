@@ -1,6 +1,5 @@
 import operator
 from functools import reduce
-from typing import List, Tuple, Optional
 
 from math import sqrt
 
@@ -8,7 +7,7 @@ DATA = """14,58,0,116,179,16,1,104,2,254,167,86,255,55,122,244"""
 EXAMPLE_DATA = """3, 4, 1, 5"""
 
 
-def get_list_sequence(list_size: int, start_loc: int, range_size: int) -> Tuple[slice, Optional[slice]]:
+def get_list_sequence(list_size: int, start_loc: int, range_size: int) -> tuple[slice, slice | None]:
     assert (start_loc < list_size) and (range_size <= list_size)
     if start_loc + range_size < list_size:
         return slice(start_loc, start_loc + range_size), None
@@ -16,7 +15,7 @@ def get_list_sequence(list_size: int, start_loc: int, range_size: int) -> Tuple[
     return slice(start_loc, list_size), slice(0, second_half)
 
 
-def proc_inst(knots_l: List[int], inst: int, cur_loc: int, skip_size: int) -> Tuple[int, int]:
+def proc_inst(knots_l: list[int], inst: int, cur_loc: int, skip_size: int) -> tuple[int, int]:
     list_size = len(knots_l)
     first, second = get_list_sequence(list_size, cur_loc, inst)
     if second is None:
@@ -32,7 +31,7 @@ def proc_inst(knots_l: List[int], inst: int, cur_loc: int, skip_size: int) -> Tu
     return ((cur_loc + inst + skip_size) % list_size), (skip_size + 1)
 
 
-def part_one(knots_l: List[int], instructions: List[int]) -> List[int]:
+def part_one(knots_l: list[int], instructions: list[int]) -> list[int]:
     skip_size = 0
     current_location = 0
     for inst in instructions:
@@ -42,14 +41,14 @@ def part_one(knots_l: List[int], instructions: List[int]) -> List[int]:
 
 def run_part_one():
     input_p1 = [int(i) for i in DATA.split(",")]
-    knot_list = [i for i in range(256)]
+    knot_list = [*range(256)]
 
     part_one(knot_list, input_p1)
     print(knot_list)
     print(knot_list[0] * knot_list[1])
 
 
-def part_two(knots_l: List[int], instructions: List[int]) -> List[int]:
+def part_two(knots_l: list[int], instructions: list[int]) -> list[int]:
     skip_size = 0
     current_location = 0
     for rounds in range(64):
@@ -58,7 +57,7 @@ def part_two(knots_l: List[int], instructions: List[int]) -> List[int]:
     return knots_l
 
 
-def get_hash_str(knots_l: List[int]) -> str:
+def get_hash_str(knots_l: list[int]) -> str:
     square_root = sqrt(len(knots_l))
     assert square_root.is_integer()
     square_root = int(square_root)
@@ -75,7 +74,7 @@ SALT = [17, 31, 73, 47, 23]
 def run_part_two():
     input_p2 = [ord(i) for i in DATA] + SALT
 
-    knot_list = [i for i in range(256)]
+    knot_list = [*range(256)]
 
     part_two(knot_list, input_p2)
     print(knot_list)

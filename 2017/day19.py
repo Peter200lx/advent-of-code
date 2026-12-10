@@ -1,4 +1,3 @@
-from typing import List, Tuple
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
@@ -28,7 +27,7 @@ class MazeEnd(Exception):
     pass
 
 
-def calc_next_vect(board: np.ndarray, old_vect: Tuple[str, int, int], movement: int) -> Tuple[str, int, int]:
+def calc_next_vect(board: np.ndarray, old_vect: tuple[str, int, int], movement: int) -> tuple[str, int, int]:
     dir_str, y, x = old_vect
     delta = movement * (1 if dir_str in ("S", "E") else -1)
     if dir_str in ("N", "S"):
@@ -52,7 +51,7 @@ def calc_next_vect(board: np.ndarray, old_vect: Tuple[str, int, int], movement: 
     return new_dir, y, x
 
 
-def follow_line(result_str: List[str], line: np.ndarray) -> int:
+def follow_line(result_str: list[str], line: np.ndarray) -> int:
     global g_counter
     for i in range(1, len(line)):
         g_counter += 1

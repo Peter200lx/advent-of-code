@@ -1,6 +1,5 @@
 from pathlib import Path
 from statistics import median
-from typing import List, Union
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -22,8 +21,8 @@ P1_SCORE = {
 P2_SCORE = {")": 1, "]": 2, "}": 3, ">": 4}
 
 
-def collapse_errors(line: str) -> Union[str, int]:
-    match_stack: List[str] = []
+def collapse_errors(line: str) -> str | int:
+    match_stack: list[str] = []
     for char in line:
         if char in MATCHING:
             match_stack.append(char)

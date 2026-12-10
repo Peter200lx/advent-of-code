@@ -1,5 +1,4 @@
 from collections import namedtuple
-from typing import Dict, List, Tuple
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
@@ -25,7 +24,7 @@ class Room:
         "W": "E",
     }
 
-    def __init__(self, all_rooms: Dict[Coord, "Room"], loc: Coord):
+    def __init__(self, all_rooms: dict[Coord, "Room"], loc: Coord):
         self.all_rooms = all_rooms
         self.loc = loc
         self.dir_N = None
@@ -53,7 +52,7 @@ class Room:
         next_room.join_from(self, dir_c)
         return getattr(self, next_name)
 
-    def next_rooms(self) -> List[Tuple[str, "Room"]]:
+    def next_rooms(self) -> list[tuple[str, "Room"]]:
         return [(n[-1], getattr(self, n)) for n in self.__dir__() if n.startswith("dir_") and getattr(self, n)]
 
     def __eq__(self, other: "Room"):

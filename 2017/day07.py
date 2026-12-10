@@ -1,6 +1,5 @@
 import re
 from collections import Counter
-from typing import List, Dict
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
@@ -21,7 +20,7 @@ cntj (57)"""
 
 
 class Tower:
-    def __init__(self, name: str, weight: int, chld_str_list: List[str]):
+    def __init__(self, name: str, weight: int, chld_str_list: list[str]):
         self.name = name
         self.weight = weight
         self.chld_str_list = chld_str_list
@@ -52,7 +51,7 @@ class Tower:
         return self.weight + sum(child_weights)
 
 
-def initialize_towers(commands: List[str]) -> Dict[str, Tower]:
+def initialize_towers(commands: list[str]) -> dict[str, Tower]:
     struct = {}
     line_regex = re.compile(r"([a-z]+) \((\d+)\)(?: -> ([a-z]+(?:, [a-z]+)*))?")
     for command in commands:
@@ -61,7 +60,7 @@ def initialize_towers(commands: List[str]) -> Dict[str, Tower]:
     return struct
 
 
-def link_towers(struct: Dict[str, Tower]):
+def link_towers(struct: dict[str, Tower]):
     for pos_parent in struct:
         if struct[pos_parent].chld_str_list:
             for child in struct[pos_parent].chld_str_list:
@@ -71,7 +70,7 @@ def link_towers(struct: Dict[str, Tower]):
 
 if __name__ == "__main__":
     DATA = INPUT_FILE.read_text().strip()
-    INSTRUCTIONS = [line for line in DATA.split("\n")]
+    INSTRUCTIONS = [*DATA.split("\n")]
 
     structure = initialize_towers(INSTRUCTIONS)
     link_towers(structure)

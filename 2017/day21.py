@@ -1,4 +1,4 @@
-from typing import Dict, Iterator
+from collections.abc import Iterator
 from pathlib import Path
 
 import numpy as np
@@ -26,10 +26,10 @@ def generate_possible_orientations(original_pattern: np.ndarray) -> Iterator[byt
         yield np.fliplr(local_pat).tobytes()
 
 
-def read_rules(full_data: str) -> Dict[bytes, np.ndarray]:
+def read_rules(full_data: str) -> dict[bytes, np.ndarray]:
     result = {}
     for line in full_data.split("\n"):
-        key, value = [pattern_to_array(str_arr) for str_arr in line.split(" => ")]
+        key, value = (pattern_to_array(str_arr) for str_arr in line.split(" => "))
         for orientation in generate_possible_orientations(key):
             if orientation not in result:
                 result[orientation] = value
@@ -43,7 +43,7 @@ def concat_arrays(old_arrray: np.ndarray, new_array: np.ndarray, axis: int) -> n
         return np.concatenate((old_arrray, new_array), axis=axis)
 
 
-def create_new_array_from_rules(combined_arr: np.ndarray, rule_dict: Dict[bytes, np.ndarray]) -> np.ndarray:
+def create_new_array_from_rules(combined_arr: np.ndarray, rule_dict: dict[bytes, np.ndarray]) -> np.ndarray:
     if combined_arr.shape[0] % 2 == 0:
         chunk_size = 2
     elif combined_arr.shape[0] % 3 == 0:

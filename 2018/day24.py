@@ -187,7 +187,7 @@ def part_1(armies):
         # print(p1_army)
         pass
     # print(p1_army)
-    return sum((a.num_units for a in p1_army))
+    return sum(a.num_units for a in p1_army)
 
 
 def part_2(armies):
@@ -208,7 +208,7 @@ def part_2(armies):
             if group.team == BAD:
                 good_won = False
                 break
-    return sum((a.num_units for a in test_armies))
+    return sum(a.num_units for a in test_armies)
 
 
 if __name__ == "__main__":

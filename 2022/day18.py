@@ -1,6 +1,6 @@
 import re
 from pathlib import Path
-from typing import NamedTuple, Set
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -26,7 +26,7 @@ DIRS = {
 }
 
 
-def part_1(points: Set[Pos]) -> int:
+def part_1(points: set[Pos]) -> int:
     outside = 0
     for point in points:
         for direc in DIRS:
@@ -35,11 +35,11 @@ def part_1(points: Set[Pos]) -> int:
     return outside
 
 
-def part_2(points: Set[Pos]) -> int:
+def part_2(points: set[Pos]) -> int:
     min_x, max_x = min(p.x for p in points) - 1, max(p.x for p in points) + 1
     min_y, max_y = min(p.y for p in points) - 1, max(p.y for p in points) + 1
     min_z, max_z = min(p.z for p in points) - 1, max(p.z for p in points) + 1
-    visited_points: Set[Pos] = set()
+    visited_points: set[Pos] = set()
     to_check = {Pos(min_x, min_y, min_z)}
     real_surface_count = 0
     while to_check:

@@ -1,6 +1,6 @@
 import sys
 from itertools import combinations
-from typing import NamedTuple, Dict, List, Set, Tuple
+from typing import NamedTuple
 
 DATA = """Hit Points: 109
 Damage: 8
@@ -58,7 +58,7 @@ class Character:
 
 class Player(Character):
     _starting_hp: int = 100
-    items: Set[Item] = set()
+    items: set[Item] = set()
 
     def reset(self):
         super().reset()
@@ -87,8 +87,8 @@ class Boss(Character):
         self.reset()
 
 
-def parse_item_shop(items_str) -> Dict[str, List[Item]]:
-    items: Dict[str, List[Item]] = {}
+def parse_item_shop(items_str) -> dict[str, list[Item]]:
+    items: dict[str, list[Item]] = {}
     items_str = items_str.strip("\n")
     for item_type_str in items_str.split("\n\n"):
         title, *values = item_type_str.split("\n")
@@ -119,7 +119,7 @@ def play_war(player: Player, boss: Boss):
     return player if boss.hp <= 0 else boss
 
 
-def find_results(items: Dict[str, List[Item]], boss: Boss) -> Tuple[int, int]:
+def find_results(items: dict[str, list[Item]], boss: Boss) -> tuple[int, int]:
     player = Player()
     min_cost = sys.maxsize
     max_lost = 0

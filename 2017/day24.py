@@ -1,6 +1,5 @@
 from collections import defaultdict
 from copy import copy
-from typing import List, Tuple, Set, Dict
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
@@ -15,7 +14,7 @@ EXAMPLE_DATA = """0/2
 9/10"""
 
 
-def load_pieces(input_str: str) -> Set[Tuple[int, int]]:
+def load_pieces(input_str: str) -> set[tuple[int, int]]:
     ret_list = set()
     for line in input_str.split("\n"):
         ret_list.add(tuple(int(i) for i in line.split("/")))
@@ -23,12 +22,12 @@ def load_pieces(input_str: str) -> Set[Tuple[int, int]]:
     return ret_list
 
 
-def calc_strength(bridge_list: List[Tuple[int, int]]) -> int:
+def calc_strength(bridge_list: list[tuple[int, int]]) -> int:
     return sum(sum(p) for p in bridge_list)
 
 
 def gen_matching(
-    prev_con: int, remaining: Set[Tuple[int, int]], cached_mapping: Dict[int, List[Tuple[int, int]]] = defaultdict(list)
+    prev_con: int, remaining: set[tuple[int, int]], cached_mapping: dict[int, list[tuple[int, int]]] = defaultdict(list)
 ):
     if not cached_mapping:  # remaining must contain all possible items first run otherwise cache will be bad
         for part in remaining:
@@ -43,10 +42,10 @@ def gen_matching(
 
 def build_bridges(
     prev_piece: int,
-    so_far: List[Tuple[int, int]],
-    remaining: Set[Tuple[int, int]],
-    part1: List[List[Tuple[int, int]]],
-    part2: List[List[Tuple[int, int]]],
+    so_far: list[tuple[int, int]],
+    remaining: set[tuple[int, int]],
+    part1: list[list[tuple[int, int]]],
+    part2: list[list[tuple[int, int]]],
 ):
     leaf = True
     for possible_next in gen_matching(prev_piece, remaining):

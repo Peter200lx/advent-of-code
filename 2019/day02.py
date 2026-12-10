@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Callable, Sequence as Seq, List, Tuple
+from collections.abc import Callable, Sequence as Seq
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -9,12 +9,12 @@ class ProgramHalt(Exception):
 
 
 class Processor:
-    def __init__(self, program: List[int], overrides: Seq[Tuple[int, int]] = tuple()):
+    def __init__(self, program: list[int], overrides: Seq[tuple[int, int]] = tuple()):
         self.memory = program[:]
         self.mapping = {1: self.op_add, 2: self.op_mul, 99: self.op_halt}
         self.overrides(overrides)
 
-    def overrides(self, overrides: Seq[Tuple[int, int]]) -> None:
+    def overrides(self, overrides: Seq[tuple[int, int]]) -> None:
         for loc, val in overrides:
             self.memory[loc] = val
 

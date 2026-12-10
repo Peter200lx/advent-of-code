@@ -1,14 +1,13 @@
 from pathlib import Path
-from typing import List
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
-def count_elves(elf_list: List[List[int]]) -> List[int]:
+def count_elves(elf_list: list[list[int]]) -> list[int]:
     return [sum(elf) for elf in elf_list]
 
 
-def top_n_sum(elf_list: List[int], num: int = 3) -> int:
+def top_n_sum(elf_list: list[int], num: int = 3) -> int:
     return sum(sorted(elf_list, reverse=True)[:num])
 
 

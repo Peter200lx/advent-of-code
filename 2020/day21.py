@@ -1,18 +1,18 @@
 from collections import defaultdict
 from functools import reduce
 from pathlib import Path
-from typing import List, NamedTuple
+from typing import NamedTuple
 
 
 FILE_DIR = Path(__file__).parent
 
 
 class Food(NamedTuple):
-    ingredients: List[str]
-    allergens: List[str]
+    ingredients: list[str]
+    allergens: list[str]
 
 
-def read_data(input_str: str) -> List[Food]:
+def read_data(input_str: str) -> list[Food]:
     all_foods = []
     for line in input_str.split("\n"):
         unknown_str, allergen_str = line.split(" (contains ")
@@ -22,7 +22,7 @@ def read_data(input_str: str) -> List[Food]:
     return all_foods
 
 
-def map_allergens(all_foods: List[Food]):
+def map_allergens(all_foods: list[Food]):
     allergen_possibles = {}
     for food in all_foods:
         for allergen in food.allergens:

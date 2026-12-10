@@ -1,6 +1,6 @@
 from collections import defaultdict
 from pathlib import Path
-from typing import List, NamedTuple, Set, Tuple
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -25,7 +25,7 @@ MOVES = [
 ]
 
 
-def parse(raw_str: str) -> Set[Pos]:
+def parse(raw_str: str) -> set[Pos]:
     cloud = set()
     for y, line in enumerate(raw_str.split("\n")):
         for x, c in enumerate(line):
@@ -34,8 +34,8 @@ def parse(raw_str: str) -> Set[Pos]:
     return cloud
 
 
-def run_step(prev_state: Set[Pos], rnd: int) -> Set[Pos]:
-    proposed: defaultdict[Pos, List[Pos]] = defaultdict(list)
+def run_step(prev_state: set[Pos], rnd: int) -> set[Pos]:
+    proposed: defaultdict[Pos, list[Pos]] = defaultdict(list)
     for point in prev_state:
         if all((point + p) not in prev_state for p in ALL_AROUND):
             proposed[point].append(point)
@@ -51,7 +51,7 @@ def run_step(prev_state: Set[Pos], rnd: int) -> Set[Pos]:
     return result | {p for l in proposed.values() for p in l if len(l) > 1}
 
 
-def print_elves(elves: Set[Pos]):
+def print_elves(elves: set[Pos]):
     min_x, max_x = min(p.x for p in elves), max(p.x for p in elves)
     min_y, max_y = min(p.y for p in elves), max(p.y for p in elves)
     print(f"{min_x=} {max_x=}  {min_y=} {max_y=}")
@@ -62,7 +62,7 @@ def print_elves(elves: Set[Pos]):
     print("")
 
 
-def solve(initial: Set[Pos]) -> Tuple[int, int]:
+def solve(initial: set[Pos]) -> tuple[int, int]:
     cur_state = set(initial)
     for i in range(10):
         cur_state = run_step(cur_state, i)

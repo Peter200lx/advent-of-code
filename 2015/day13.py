@@ -1,4 +1,4 @@
-from typing import Dict, Optional, Set
+from typing import Optional
 
 DATA = """Alice would lose 2 happiness units by sitting next to Bob.
 Alice would lose 62 happiness units by sitting next to Carol.
@@ -61,7 +61,7 @@ Mallory would lose 99 happiness units by sitting next to George."""
 class Person:
     def __init__(self, name: str):
         self.name = name
-        self.neighbors: Dict["Person", int] = {}
+        self.neighbors: dict["Person", int] = {}
 
     def __hash__(self):
         return hash(self.name)
@@ -69,7 +69,7 @@ class Person:
     def __repr__(self):
         return f"Person({self.name}, {[(k.name[0], v) for k, v in self.neighbors.items()]})"
 
-    def happiest(self, visited: Optional[Set["Person"]] = None, start: Optional["Person"] = None) -> int:
+    def happiest(self, visited: set["Person"] | None = None, start: Optional["Person"] = None) -> int:
         if visited is None:
             start, visited = self, {self}
         if len(visited) == len(self.neighbors) + 1:
@@ -82,7 +82,7 @@ class Person:
 
 
 def parse_input(input_str: str) -> Person:
-    user_dict: Dict[str, Person] = {}
+    user_dict: dict[str, Person] = {}
     for line in input_str.split("\n"):
         user1, _would, gain, val, *_, user2 = line.split()
         val = int(val) if gain == "gain" else -int(val)

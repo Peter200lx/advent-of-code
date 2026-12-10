@@ -1,5 +1,3 @@
-from typing import List, Optional, Tuple, Union
-
 DATA = """0: 3
 1: 2
 2: 4
@@ -56,7 +54,7 @@ class FirewallLayer:
         if not self.depth:
             self.depth = None
 
-    def found(self, timestamp: int) -> Optional[Tuple[int, int]]:
+    def found(self, timestamp: int) -> tuple[int, int] | None:
         if self.depth is None:
             return None
         elif ((timestamp + self.index) % ((self.depth - 1) * 2)) == 0:
@@ -68,7 +66,7 @@ class FirewallLayer:
         return f"FirewallLayer(index={self.index}, depth={self.depth})"
 
 
-def build_firewall(recorded: str) -> List[FirewallLayer]:
+def build_firewall(recorded: str) -> list[FirewallLayer]:
     ret_list = []
     for line in recorded.split("\n"):
         info = line.split(": ")
@@ -77,8 +75,8 @@ def build_firewall(recorded: str) -> List[FirewallLayer]:
 
 
 def run_through_firewall(
-    firewall: List[FirewallLayer], delay: int = 0, fail_early: bool = False
-) -> Union[int, bool, None]:
+    firewall: list[FirewallLayer], delay: int = 0, fail_early: bool = False
+) -> int | bool | None:
     found = []
     for wall in firewall:
         wall_found = wall.found(delay)
@@ -92,7 +90,7 @@ def run_through_firewall(
         return None
 
 
-def find_clean_run(firewall: List[FirewallLayer]) -> int:
+def find_clean_run(firewall: list[FirewallLayer]) -> int:
     caught = True
     i = 0
     while caught is not None:

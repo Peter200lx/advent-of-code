@@ -1,7 +1,6 @@
 import threading
 from collections import defaultdict
 from queue import Queue, LifoQueue
-from typing import List, Optional
 
 DATA = """set i 31
 set a 1
@@ -71,8 +70,8 @@ class Deadlock(Exception):
     pass
 
 
-class Program(object):
-    def __init__(self, myid: int, rcv_socket: Queue, send_socket: Queue, inst_list: List[str]):
+class Program:
+    def __init__(self, myid: int, rcv_socket: Queue, send_socket: Queue, inst_list: list[str]):
         self.registers = defaultdict(int)
         self.registers["p"] = myid
         self.rcv_socket = rcv_socket
@@ -117,7 +116,7 @@ class Program(object):
             else:
                 self.registers[x_val] = response
 
-    def i_jgz(self, x_val: str, y_val: str) -> Optional[int]:
+    def i_jgz(self, x_val: str, y_val: str) -> int | None:
         if self.get_value(x_val) > 0:
             return self.get_value(y_val)
         else:
@@ -139,7 +138,7 @@ class Program(object):
                 self.prog_counter += 1
 
 
-def part_one(instructions: List[str]) -> str:
+def part_one(instructions: list[str]) -> str:
     loopback = LifoQueue()
     prog = Program(0, loopback, loopback, instructions)
     try:
@@ -148,7 +147,7 @@ def part_one(instructions: List[str]) -> str:
         return str(e)
 
 
-def part_two(instructions: List[str]) -> str:
+def part_two(instructions: list[str]) -> str:
     prog0_socket = Queue()
     prog1_socket = Queue()
     prog0 = Program(0, prog1_socket, prog0_socket, instructions)
@@ -163,5 +162,5 @@ def part_two(instructions: List[str]) -> str:
 
 
 if __name__ == "__main__":
-    print(part_one([s for s in DATA.split("\n")]))
-    print(part_two([s for s in DATA.split("\n")]))
+    print(part_one([*DATA.split("\n")]))
+    print(part_two([*DATA.split("\n")]))

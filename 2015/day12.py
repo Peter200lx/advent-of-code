@@ -1,14 +1,13 @@
 import json
 import re
 from pathlib import Path
-from typing import Union
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 RE_NUMS = re.compile(r"-?\d+")
 
 
-def sum_obj_rec(obj: Union[list, dict]):
+def sum_obj_rec(obj: list | dict):
     if isinstance(obj, dict):
         if "red" in obj.values():
             return 0

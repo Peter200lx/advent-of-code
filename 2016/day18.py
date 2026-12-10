@@ -1,17 +1,15 @@
-from typing import Tuple, FrozenSet
-
 DATA = """.^^^.^.^^^^^..^^^..^..^..^^..^.^.^.^^.^^....^.^...^.^^.^^.^^..^^..^.^..^^^.^^...^...^^....^^.^^^^^^^"""
 PART1_LENGTH = 40
 PART2_LENGTH = 400000
 
 
-def load_traps(input_str: str) -> Tuple[int, FrozenSet[int]]:
+def load_traps(input_str: str) -> tuple[int, frozenset[int]]:
     assert "\n" not in input_str
     return len(input_str), frozenset(x for x, c in enumerate(input_str) if c == "^")
 
 
-def is_trap(known_traps: FrozenSet[int], new_loc: int) -> bool:
-    left, center, right = [new_loc + shift in known_traps for shift in (-1, 0, 1)]
+def is_trap(known_traps: frozenset[int], new_loc: int) -> bool:
+    left, center, right = (new_loc + shift in known_traps for shift in (-1, 0, 1))
     if left and center and not right:
         return True
     if center and right and not left:
@@ -23,11 +21,11 @@ def is_trap(known_traps: FrozenSet[int], new_loc: int) -> bool:
     return False
 
 
-def next_row(prev_row: FrozenSet[int], width: int) -> FrozenSet[int]:
+def next_row(prev_row: frozenset[int], width: int) -> frozenset[int]:
     return frozenset(x for x in range(width) if is_trap(prev_row, x))
 
 
-def count_next_traps(last_row_traps: FrozenSet[int], width: int, length: int) -> Tuple[int, FrozenSet[int]]:
+def count_next_traps(last_row_traps: frozenset[int], width: int, length: int) -> tuple[int, frozenset[int]]:
     safe_count = 0
     for _ in range(length):
         next_row_traps = next_row(last_row_traps, width)

@@ -47,6 +47,6 @@ if __name__ == "__main__":
     print(val_sum)
 
     for valid in val_list:
-        name = "".join((c_cipher(c, valid[1]) for c in valid[0]))
+        name = "".join(c_cipher(c, valid[1]) for c in valid[0])
         if "north" in name:
             print(f"{name} -> {valid[1]}")

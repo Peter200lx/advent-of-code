@@ -1,4 +1,4 @@
-from typing import Dict, Optional, Tuple
+from typing import Optional
 
 DATA = """284573961"""
 EXAMPLE_DATA = """389125467"""
@@ -9,7 +9,7 @@ P2_RUNS = 10_000_000
 
 
 class Cup:
-    def __init__(self, value: int, max_val: int, cup_cache: Dict[int, "Cup"]):
+    def __init__(self, value: int, max_val: int, cup_cache: dict[int, "Cup"]):
         self.next: Optional["Cup"] = None
         self.value = value
         self.max_val = max_val
@@ -92,7 +92,7 @@ class Cup:
             next_cup = next_cup.next
         return ret_str
 
-    def get_p2_nums(self) -> Tuple[int, int]:
+    def get_p2_nums(self) -> tuple[int, int]:
         one_cup = self.find_num(1)
         return one_cup.next.value, one_cup.next.next.value
 

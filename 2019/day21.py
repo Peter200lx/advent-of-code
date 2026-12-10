@@ -1,12 +1,11 @@
 from pathlib import Path
-from typing import List
 
 from processor import Processor
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
-def run_bot(program: List[int], bot_instructions: List[str], debug: int = 0):
+def run_bot(program: list[int], bot_instructions: list[str], debug: int = 0):
     running_bot = Processor(program).run_on_input_generator()
     output = next(running_bot)  # Move to first yield for .send(
 

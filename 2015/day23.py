@@ -1,4 +1,4 @@
-from typing import NamedTuple, Optional, Tuple
+from typing import NamedTuple
 
 DATA = """jio a, +22
 inc a
@@ -68,7 +68,7 @@ class Instruction(NamedTuple):
 
 
 class Processor:
-    def __init__(self, program: Tuple[Instruction]):
+    def __init__(self, program: tuple[Instruction]):
         self.program = program
         self.reg = {"a": 0, "b": 0}
         self.mapping = {m[3:]: getattr(self, m) for m in dir(self) if m.startswith("op_")}
@@ -85,11 +85,11 @@ class Processor:
     def op_jmp(self, inst: Instruction) -> int:
         return inst.offset
 
-    def op_jie(self, inst: Instruction) -> Optional[int]:
+    def op_jie(self, inst: Instruction) -> int | None:
         if self.reg[inst.reg] % 2 == 0:
             return inst.offset
 
-    def op_jio(self, inst: Instruction) -> Optional[int]:
+    def op_jio(self, inst: Instruction) -> int | None:
         if self.reg[inst.reg] == 1:
             return inst.offset
 

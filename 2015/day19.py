@@ -1,12 +1,11 @@
 import re
 from collections import defaultdict
 from pathlib import Path
-from typing import Set, Tuple, Dict
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
-def parse_input(input_text: str) -> Tuple[Dict[str, Set[str]], str]:
+def parse_input(input_text: str) -> tuple[dict[str, set[str]], str]:
     rules = defaultdict(set)
     rules_str, start_molecule = input_text.split("\n\n")
     for line in rules_str.split("\n"):
@@ -15,7 +14,7 @@ def parse_input(input_text: str) -> Tuple[Dict[str, Set[str]], str]:
     return dict(rules), start_molecule
 
 
-def possible_next(rules: Dict[str, Set[str]], start_molecule: str) -> Set[str]:
+def possible_next(rules: dict[str, set[str]], start_molecule: str) -> set[str]:
     possible = set()
     for replace, replacements in rules.items():
         for match in re.finditer(replace, start_molecule):
@@ -24,7 +23,7 @@ def possible_next(rules: Dict[str, Set[str]], start_molecule: str) -> Set[str]:
     return possible
 
 
-def build_mol(rules: Dict[str, Set[str]], start_molecule: str):
+def build_mol(rules: dict[str, set[str]], start_molecule: str):
     reversed_rules = {rep: orig for orig, reps in rules.items() for rep in reps}
     sorted_rules = sorted(reversed_rules.items(), key=lambda x: len(x[0]), reverse=True)
     new_str = start_molecule

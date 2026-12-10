@@ -1,6 +1,5 @@
 from collections import namedtuple
 from functools import reduce
-from typing import List
 
 from day16 import Processor
 
@@ -47,7 +46,7 @@ Cmd = namedtuple("CMD", ["op", "a", "b", "c"])
 
 
 class Day19Processor(Processor):
-    def __init__(self, jump_reg: int, program: List[Cmd]):
+    def __init__(self, jump_reg: int, program: list[Cmd]):
         self.pc_loc = jump_reg
         self.registers = [0] * 6
         self.program = program

@@ -1,6 +1,6 @@
 import re
 from pathlib import Path
-from typing import List, NamedTuple, Set, Optional
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -39,7 +39,7 @@ class Sensor:
     def __repr__(self):
         return f"Sensor(loc={self.loc}, dist={self.dist})"
 
-    def filled_space(self, y_line: int) -> Optional[range]:
+    def filled_space(self, y_line: int) -> range | None:
         cross_point = Pos(self.loc.x, y_line)
         cpoint_mann = self.loc.mann(cross_point)
         if cpoint_mann <= self.dist:
@@ -47,8 +47,8 @@ class Sensor:
             return range(self.loc.x - x_dist, self.loc.x + x_dist + 1)
         return
 
-    def just_outside_points(self, min_loc: Pos, max_loc: Pos) -> Set[Pos]:
-        just_outside: Set[Pos] = set()
+    def just_outside_points(self, min_loc: Pos, max_loc: Pos) -> set[Pos]:
+        just_outside: set[Pos] = set()
         cur_x, cur_y = self.loc.x, self.loc.y - self.dist - 1
         for direc in (Pos(1, 1), Pos(-1, 1), Pos(-1, -1), Pos(1, -1)):
             if min_loc.x <= cur_x <= max_loc.x and min_loc.y <= cur_y <= max_loc.y:
@@ -61,7 +61,7 @@ class Sensor:
         return just_outside
 
 
-def collapse_ranges(all_ranges: List[range]) -> List[range]:
+def collapse_ranges(all_ranges: list[range]) -> list[range]:
     all_ranges.sort(key=lambda x: x.start)
     final_ranges = []
     cur_range: range = all_ranges[0]
@@ -76,7 +76,7 @@ def collapse_ranges(all_ranges: List[range]) -> List[range]:
     return final_ranges
 
 
-def part_1(sensors: List[Sensor], target_y: int) -> int:
+def part_1(sensors: list[Sensor], target_y: int) -> int:
     all_ranges = [
         r for r in (s.filled_space(target_y) for s in sensors) if r is not None
     ]
@@ -90,7 +90,7 @@ def part_1(sensors: List[Sensor], target_y: int) -> int:
     return sum(len(r) for r in ranges) - len(beacons_in_range)
 
 
-def part_2(sensors: List[Sensor]) -> int:
+def part_2(sensors: list[Sensor]) -> int:
     for i, from_s in enumerate(sensors):
         has_diag = False
         for to_s in sensors[i + 1 :]:

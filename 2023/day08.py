@@ -1,6 +1,5 @@
 from math import lcm
 from pathlib import Path
-from typing import Dict, Tuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -17,7 +16,7 @@ class Node:
         return f"Node({self.id}, {self.left_str=} {self.right_str=})"
 
 
-def parse_input(instr: str) -> Tuple[str, Dict[str, Node]]:
+def parse_input(instr: str) -> tuple[str, dict[str, Node]]:
     dirs, nodestr = instr.split("\n\n")
     nodes = {}
     for line in nodestr.split("\n"):
@@ -44,7 +43,7 @@ def part_one(path: str, nodes) -> int:
                 return steps
 
 
-def part_two(path: str, nodes: Dict[str, Node]) -> int:
+def part_two(path: str, nodes: dict[str, Node]) -> int:
     steps = 0
     cur_nodes = [n for n in nodes.values() if n.id.endswith("A")]
     repeat = [None] * len(cur_nodes)

@@ -1,4 +1,3 @@
-from typing import Tuple, List
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
@@ -18,7 +17,7 @@ TEST_DATA = {
 }
 
 
-def find_end_of_garbage(garbage: str, i: int) -> Tuple[int, int]:
+def find_end_of_garbage(garbage: str, i: int) -> tuple[int, int]:
     i += 1  # Skip opening '<'
     garbage_count = 0
     while i < len(garbage):
@@ -33,7 +32,7 @@ def find_end_of_garbage(garbage: str, i: int) -> Tuple[int, int]:
     raise Exception(f"Garbage string never terminated\n{garbage}")
 
 
-def parse_group(group: str, i: int) -> Tuple[int, List[List], int]:
+def parse_group(group: str, i: int) -> tuple[int, list[list], int]:
     i += 1  # Skip opening '{'
     my_list = []
     garbage_count = 0
@@ -53,7 +52,7 @@ def parse_group(group: str, i: int) -> Tuple[int, List[List], int]:
     raise Exception(f"Group string never terminated\n{group}")
 
 
-def calc_score(g_list: List[List], depth: int = 1) -> int:
+def calc_score(g_list: list[list], depth: int = 1) -> int:
     score = depth
     for sub_list in g_list:
         score += calc_score(sub_list, depth + 1)

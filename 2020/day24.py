@@ -1,10 +1,10 @@
 from collections import defaultdict
 from pathlib import Path
-from typing import Set, NamedTuple, Dict, Tuple
+from typing import NamedTuple
 
 FILE_DIR = Path(__file__).parent
 
-_POINT_CACHE: Dict[Tuple[int, int], "HexCoord"] = {}
+_POINT_CACHE: dict[tuple[int, int], "HexCoord"] = {}
 
 
 class HexCoord(NamedTuple):
@@ -52,7 +52,7 @@ def find_point(line: str) -> HexCoord:
     return cur_point
 
 
-def generate_start(all_lines: str) -> Set[HexCoord]:
+def generate_start(all_lines: str) -> set[HexCoord]:
     all_points = set()
     for line in all_lines.split("\n"):
         next_point = find_point(line)
@@ -63,7 +63,7 @@ def generate_start(all_lines: str) -> Set[HexCoord]:
     return all_points
 
 
-def sum_neighbors(floor: Set[HexCoord]) -> Dict[HexCoord, int]:
+def sum_neighbors(floor: set[HexCoord]) -> dict[HexCoord, int]:
     new_neighbors = defaultdict(int)
     for position in floor:
         for neighbor in (position + d(position.row) for d in MOVES.values()):
@@ -81,7 +81,7 @@ def point_state(is_black: bool, neighbors: int) -> bool:
     return False
 
 
-def run_life_again(start: Set[HexCoord]) -> int:
+def run_life_again(start: set[HexCoord]) -> int:
     current_map = start
     for _ in range(100):
         neighbor_counts = sum_neighbors(current_map)

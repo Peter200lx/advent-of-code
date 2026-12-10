@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import NamedTuple, Dict
+from typing import NamedTuple
 
 FILE_DIR = Path(__file__).parent
 
@@ -18,14 +18,14 @@ ADJACENT = [Coord(x, y) for x in range(-1, 2) for y in range(-1, 2) if (x, y) !=
 class Map(NamedTuple):
     width: int
     height: int
-    locations: Dict[Coord, bool]
+    locations: dict[Coord, bool]
 
     @staticmethod
     def read_lines(input_str):
         lines = input_str.split("\n")
         height = len(lines)
         width = len(lines[0])
-        locations: Dict[Coord, bool] = {}
+        locations: dict[Coord, bool] = {}
         for y, line in enumerate(lines):
             for x, c in enumerate(line):
                 if c == "L":

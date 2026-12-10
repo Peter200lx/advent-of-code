@@ -1,6 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
-from typing import Iterable, Tuple, Optional
+from collections.abc import Iterable
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -17,7 +17,7 @@ def test_possible(unknown, index: int, springs: Iterable[bool]):
 
 @lru_cache(maxsize=None)
 def recurse_tests(
-    unknown: Tuple[Optional[bool], ...], index: int, known_broken: Tuple[int, ...]
+    unknown: tuple[bool | None, ...], index: int, known_broken: tuple[int, ...]
 ) -> int:
     max_index = len(unknown) - (sum(known_broken) + len(known_broken) - 1)
     if index:  # Only add the non-broken spring if we're not in the first segment

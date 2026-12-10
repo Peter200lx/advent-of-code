@@ -1,6 +1,6 @@
 import heapq
 from pathlib import Path
-from typing import List, NamedTuple, Dict
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -46,7 +46,7 @@ class Garden:
 
     def part_one(self, max_steps: int = 64) -> int:
         to_proc = [(0, self.start)]
-        polarity: Dict[Coord, int] = {}
+        polarity: dict[Coord, int] = {}
         while to_proc:
             dist, loc = heapq.heappop(to_proc)
             if loc in polarity:
@@ -62,9 +62,9 @@ class Garden:
         return sum(v % 2 == (max_steps % 2) for v in polarity.values() if v <= max_steps)
 
     def part_two(self) -> int:
-        aligned_points: List[Coord] = []
+        aligned_points: list[Coord] = []
         to_proc = [(0, self.start)]
-        polarity: Dict[Coord, int] = {}
+        polarity: dict[Coord, int] = {}
         last_step = 0
         while to_proc:
             dist, loc = heapq.heappop(to_proc)

@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import List, FrozenSet, Dict
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -31,8 +30,8 @@ KNOWN_NUMS = {
 }
 
 
-def decode_line(left: List[str], right: List[str]) -> int:
-    num_map: Dict[int, FrozenSet] = {
+def decode_line(left: list[str], right: list[str]) -> int:
+    num_map: dict[int, frozenset] = {
         KNOWN_NUMS[len(seq)]: frozenset(seq) for seq in left if len(seq) in KNOWN_NUMS
     }
     n2_3_5 = {frozenset(seq) for seq in left if len(seq) == 5}

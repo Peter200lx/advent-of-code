@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import NamedTuple, Tuple, List, Set
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -15,7 +15,7 @@ directions = [
 
 class Part(NamedTuple):
     symbol: str
-    nums: Set[Tuple[Tuple[int, int], int]]
+    nums: set[tuple[tuple[int, int], int]]
 
     def is_gear(self):
         return self.symbol == "*" and len(self.nums) == 2
@@ -25,7 +25,7 @@ class Part(NamedTuple):
         return nums[0][1] * nums[1][1]
 
 
-def parse_digit(all_lines: List[str], y, x) -> Tuple[Tuple[int, int], int]:
+def parse_digit(all_lines: list[str], y, x) -> tuple[tuple[int, int], int]:
     dig_start = dig_end = x
     while dig_start >= 0 and all_lines[y][dig_start].isdigit():
         dig_start -= 1
@@ -35,7 +35,7 @@ def parse_digit(all_lines: List[str], y, x) -> Tuple[Tuple[int, int], int]:
     return loc, int(all_lines[y][dig_start + 1 : dig_end])
 
 
-def parse_input(raw: str) -> List[Part]:
+def parse_input(raw: str) -> list[Part]:
     parts = []
     all_lines = raw.split("\n")
     for y, line in enumerate(all_lines):

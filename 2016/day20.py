@@ -1,12 +1,11 @@
 from pathlib import Path
-from typing import List, Tuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 MAX_32BIT = 4294967295
 
 
-def parse_input(in_str: str) -> List[Tuple[int, int]]:
+def parse_input(in_str: str) -> list[tuple[int, int]]:
     ret_ranges = []
     for line in in_str.split("\n"):
         str1, str2 = line.split("-")
@@ -14,7 +13,7 @@ def parse_input(in_str: str) -> List[Tuple[int, int]]:
     return ret_ranges
 
 
-def allowed_ips(blocked: List[Tuple[int, int]]) -> int:
+def allowed_ips(blocked: list[tuple[int, int]]) -> int:
     blocked = sorted(blocked)
     smallest_allowed = None
     allowed = 0

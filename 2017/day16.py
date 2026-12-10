@@ -1,10 +1,9 @@
-from typing import List
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
-def run_dance(list_inst: List[str], dance_order: List[str] = []) -> List[str]:
+def run_dance(list_inst: list[str], dance_order: list[str] = []) -> list[str]:
     if not dance_order:
         dance_order[:] = [chr(ord("a") + i) for i in range(16)]
     # print(dance_order)
@@ -15,12 +14,12 @@ def run_dance(list_inst: List[str], dance_order: List[str] = []) -> List[str]:
             dance_order[:] = dance_order[-num:] + dance_order[:-num]
             # print(f"post-swap:   {dance_order}")
         elif inst[0] == "x":
-            A, B = [int(x) for x in inst[1:].split("/")]
+            A, B = (int(x) for x in inst[1:].split("/"))
             # print(f"pre-exch {A:2}, {B:2}: {dance_order}")
             dance_order[A], dance_order[B] = dance_order[B], dance_order[A]
             # print(f"post-exch:       {dance_order}")
         elif inst[0] == "p":
-            A, B = [dance_order.index(x) for x in inst[1:].split("/")]
+            A, B = (dance_order.index(x) for x in inst[1:].split("/"))
             # print(f"pre-part {inst[1:]}: {dance_order}")
             dance_order[A], dance_order[B] = dance_order[B], dance_order[A]
             # print(f"post-part:    {dance_order}")
@@ -31,7 +30,7 @@ def run_dance(list_inst: List[str], dance_order: List[str] = []) -> List[str]:
 
 if __name__ == "__main__":
     DATA = INPUT_FILE.read_text().strip()
-    INSTRUCTIONS = [s for s in DATA.split(",")]
+    INSTRUCTIONS = [*DATA.split(",")]
     list_o_states = ["".join(run_dance(INSTRUCTIONS))]
     print(list_o_states[0])
     for _ in range(1000000000 - 1):

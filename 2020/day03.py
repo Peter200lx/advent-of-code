@@ -1,6 +1,6 @@
 import math
 from pathlib import Path
-from typing import NamedTuple, Set
+from typing import NamedTuple
 
 FILE_DIR = Path(__file__).parent
 
@@ -16,13 +16,13 @@ class Coord(NamedTuple):
 class Map(NamedTuple):
     width: int
     height: int
-    trees: Set[Coord]
+    trees: set[Coord]
 
     @staticmethod
     def read_lines(lines):
         height = len(lines)
         width = len(lines[0])
-        trees: Set[Coord] = set()
+        trees: set[Coord] = set()
         for y, line in enumerate(lines):
             for x, c in enumerate(line):
                 if c == "#":

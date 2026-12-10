@@ -1,5 +1,3 @@
-from typing import List, Tuple
-
 EXAMPLE_DATA = """0 2   7   0"""
 DATA = """4	10	4	1	8	4	9	14	5	1	14	15	0	15	3	5"""
 
@@ -14,7 +12,7 @@ def distribute_from_index(buckets: list[int], index: int):
         pool -= 1
 
 
-def cycle_calc(starting_banks: List[int]) -> Tuple[int, int]:
+def cycle_calc(starting_banks: list[int]) -> tuple[int, int]:
     banks = starting_banks.copy()
     seen = {}
 

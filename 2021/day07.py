@@ -1,16 +1,15 @@
 from pathlib import Path
 from statistics import mean, median
-from typing import List
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
-def part1(sub_pos: List[int]) -> int:
+def part1(sub_pos: list[int]) -> int:
     mid_crab = int(median(sub_pos))
     return sum(abs(pos - mid_crab) for pos in sub_pos)
 
 
-def part2(sub_pos: List[int]) -> int:
+def part2(sub_pos: list[int]) -> int:
     mid_pos = int(mean(sub_pos))
     return min(
         sum(sum(range(1, abs(pos - to_check) + 1)) for pos in sub_pos)

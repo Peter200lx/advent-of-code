@@ -1,7 +1,7 @@
 import re
 from collections import defaultdict
 from pathlib import Path
-from typing import NamedTuple, Tuple, List, Dict
+from typing import NamedTuple
 
 FILE_DIR = Path(__file__).parent
 
@@ -18,16 +18,16 @@ class Range(NamedTuple):
 
 class Field(NamedTuple):
     name: str
-    ranges: Tuple[Range, Range]
+    ranges: tuple[Range, Range]
 
     def valid(self, num: int):
         return any(r.valid(num) for r in self.ranges)
 
-    def all_valid(self, all_nums: List[int]) -> bool:
+    def all_valid(self, all_nums: list[int]) -> bool:
         return all(self.valid(n) for n in all_nums)
 
 
-def parse_input(lines) -> Tuple[List[Field], List[int], List[List[int]]]:
+def parse_input(lines) -> tuple[list[Field], list[int], list[list[int]]]:
     fields, your, near = lines.split("\n\n")
     populated_fields = []
     for line in fields.split("\n"):
@@ -48,7 +48,7 @@ def parse_input(lines) -> Tuple[List[Field], List[int], List[List[int]]]:
     return populated_fields, your_ticket, near_tickets
 
 
-def calculate_order(all_fields: List[Field], valid_nearby_lines: List[List[int]]) -> Dict[Field, int]:
+def calculate_order(all_fields: list[Field], valid_nearby_lines: list[list[int]]) -> dict[Field, int]:
     valid_index_nums = map(list, zip(*valid_nearby_lines))  # Transpose
     possible_positions = [[f for f in all_fields if f.all_valid(index_nums)] for index_nums in valid_index_nums]
 

@@ -2,7 +2,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from itertools import combinations
 from pathlib import Path
-from typing import List, NamedTuple, Dict, Tuple, Set
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -23,9 +23,9 @@ class Coord(NamedTuple):
 
 
 class Transf(NamedTuple):
-    first: Tuple[int, str]
-    second: Tuple[int, str]
-    third: Tuple[int, str]
+    first: tuple[int, str]
+    second: tuple[int, str]
+    third: tuple[int, str]
 
     def mutate(self, coord: Coord):
         return Coord(
@@ -62,10 +62,10 @@ ROTATIONS = {
 @dataclass
 class Scanner:
     number: int
-    seen_points: List[Coord] = field(repr=False)
-    orientation_from_0: List[FullConversion] = field(default_factory=list)
-    point_deltas: Dict[Coord, Tuple[Coord, Coord]] = field(init=False, repr=False)
-    transformation_deltas: Dict[Coord, Tuple[Transf, Coord]] = field(
+    seen_points: list[Coord] = field(repr=False)
+    orientation_from_0: list[FullConversion] = field(default_factory=list)
+    point_deltas: dict[Coord, tuple[Coord, Coord]] = field(init=False, repr=False)
+    transformation_deltas: dict[Coord, tuple[Transf, Coord]] = field(
         default=None, repr=False
     )
 
@@ -78,7 +78,7 @@ class Scanner:
             orientation = conv.transf.mutate(orientation) + conv.shift
         return orientation
 
-    def corrected_points(self) -> Set[Coord]:
+    def corrected_points(self) -> set[Coord]:
         assert self.orientation_from_0, "Only should be called on scanners > 0"
         points = set(self.seen_points)
         for conv in reversed(self.orientation_from_0):
@@ -143,7 +143,7 @@ class Scanner:
         return s
 
 
-def solve(scanners: List[Scanner]) -> Tuple[int, int]:
+def solve(scanners: list[Scanner]) -> tuple[int, int]:
     scanner0, *unincorporated_scanners = scanners
     points = set(scanner0.seen_points)
     known_scanners = [scanner0]

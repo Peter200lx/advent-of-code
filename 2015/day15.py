@@ -1,6 +1,7 @@
 import re
 from math import prod
-from typing import NamedTuple, Iterator, Tuple, List
+from collections.abc import Iterator
+from typing import NamedTuple
 
 RE_NUMS = re.compile(r"-?\d+")
 
@@ -18,7 +19,7 @@ class Cookie(NamedTuple):
     tex: int
     cal: int
 
-    def per_amount(self, amount: int) -> Tuple[int, int, int, int]:
+    def per_amount(self, amount: int) -> tuple[int, int, int, int]:
         return self.cap * amount, self.dur * amount, self.flav * amount, self.tex * amount
 
 
@@ -30,7 +31,7 @@ def parse_input(input_str: str):
     return cookies
 
 
-def gen_combs(num_cookes: int, num_ing: int = 100) -> Iterator[Tuple[int, ...]]:
+def gen_combs(num_cookes: int, num_ing: int = 100) -> Iterator[tuple[int, ...]]:
     assert num_cookes == 4, "Below code only works for 4 cookies"
     # I tried building this using permutations(range(num_ing+1),num_cookies-1) but that took > 4X longer
     for s in range(num_ing + 1):
@@ -39,7 +40,7 @@ def gen_combs(num_cookes: int, num_ing: int = 100) -> Iterator[Tuple[int, ...]]:
                 yield s, b, ch, num_ing - s - b - ch
 
 
-def find_best(cookies: List[Cookie]) -> Tuple[int, int]:
+def find_best(cookies: list[Cookie]) -> tuple[int, int]:
     best = 0
     best_at_500 = 0
     for cookie_quantities in gen_combs(len(cookies)):

@@ -1,10 +1,9 @@
 from pathlib import Path
-from typing import List, Tuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
-def part_one(components: List[Tuple[str, Tuple[str, ...]]]) -> int:
+def part_one(components: list[tuple[str, tuple[str, ...]]]) -> int:
     nodes = {name: set(right) for name, right in components}
     nodes.update(
         {name: set() for _left, right in components for name in right if name not in nodes}

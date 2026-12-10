@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import List, Tuple, NamedTuple
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -35,7 +35,7 @@ DIR_MOVES = {
 }
 
 
-def full_solve(inst: List[Tuple[str, int]], length=2) -> int:
+def full_solve(inst: list[tuple[str, int]], length=2) -> int:
     snake = [START] * length
     seen_tails = {snake[-1]}
     for direc, n in inst:

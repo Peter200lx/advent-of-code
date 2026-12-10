@@ -5,14 +5,14 @@ PART_1 = 272
 PART_2 = 35651584
 
 
-def fill_disk(start_seq: List[bool], disk_size) -> List[bool]:
+def fill_disk(start_seq: list[bool], disk_size) -> list[bool]:
     seq = start_seq
     while len(seq) < disk_size:
         seq += [False] + [not b for b in reversed(seq)]
     return seq[:disk_size]
 
 
-def checksum(disk: List[bool]) -> List[bool]:
+def checksum(disk: list[bool]) -> list[bool]:
     while len(disk) % 2 == 0:
         disk = [disk[i] == disk[i + 1] for i in range(0, len(disk), 2)]
     return disk

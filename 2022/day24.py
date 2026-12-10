@@ -1,7 +1,7 @@
 import heapq
 import math
 from pathlib import Path
-from typing import List, NamedTuple, Set, Tuple, Dict
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -29,8 +29,8 @@ POSSIBLE = {Pos(0, 0), *DIRS.values()}
 START = Pos(0, -1)
 
 
-def parse(raw_str: str) -> Dict[Pos, Pos]:
-    storms: Dict[Pos, Pos] = {}
+def parse(raw_str: str) -> dict[Pos, Pos]:
+    storms: dict[Pos, Pos] = {}
     for y, line in enumerate(raw_str.split("\n")):
         for x, c in enumerate(line):
             if c in DIRS:
@@ -53,7 +53,7 @@ def new_storm(cur: Pos, direc: Pos, x_len: int, y_len: int):
             return Pos(cur.x, y_len - 1)
 
 
-def pre_plot_storms(storms: Dict[Pos, Pos]) -> List[Set[Pos]]:
+def pre_plot_storms(storms: dict[Pos, Pos]) -> list[set[Pos]]:
     x_len = max(p.x for p in storms) + 1
     y_len = max(p.y for p in storms) + 1
     repeat = math.lcm(y_len, x_len)
@@ -66,10 +66,10 @@ def pre_plot_storms(storms: Dict[Pos, Pos]) -> List[Set[Pos]]:
 
 
 def path_find(
-    storm_sets: List[Set[Pos]], max_pos: Pos, start: Pos, end: Pos, start_depth: int = 0
+    storm_sets: list[set[Pos]], max_pos: Pos, start: Pos, end: Pos, start_depth: int = 0
 ) -> int:
-    paths: List[Tuple[int, Pos]] = [(start_depth, start)]
-    seen: Set[Tuple[int, Pos]] = set()
+    paths: list[tuple[int, Pos]] = [(start_depth, start)]
+    seen: set[tuple[int, Pos]] = set()
     while paths:
         depth, cur_loc = heapq.heappop(paths)
         key = depth % len(storm_sets), cur_loc
@@ -94,7 +94,7 @@ def path_find(
     raise NotImplementedError
 
 
-def solve(storms: Dict[Pos, Pos]) -> int:
+def solve(storms: dict[Pos, Pos]) -> int:
     max_pos = Pos(max(p.x for p in storms), max(p.y for p in storms))
     end = Pos(max_pos.x, max_pos.y + 1)
     storm_sets = pre_plot_storms(storms)

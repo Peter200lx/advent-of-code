@@ -1,11 +1,10 @@
 from itertools import combinations
 from math import ceil, floor
 from pathlib import Path
-from typing import List, Union
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
-SnailfishLine = List[Union[str, int]]
+SnailfishLine = list[str | int]
 
 
 def explode(line: SnailfishLine):
@@ -45,7 +44,7 @@ def reduce(line: SnailfishLine):
         return line
 
 
-def part1(lines: List[SnailfishLine]) -> SnailfishLine:
+def part1(lines: list[SnailfishLine]) -> SnailfishLine:
     so_far, *lines = lines
     for line in lines:
         so_far = reduce(["["] + so_far + line + ["]"])
@@ -53,7 +52,7 @@ def part1(lines: List[SnailfishLine]) -> SnailfishLine:
 
 
 def calc_magnitude(data: SnailfishLine) -> int:
-    nested: List[List[int]] = []
+    nested: list[list[int]] = []
     for i, item in enumerate(data):
         if item == "[":
             nested.append([])

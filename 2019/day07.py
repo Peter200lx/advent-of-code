@@ -1,6 +1,6 @@
 from itertools import permutations
 from pathlib import Path
-from typing import Sequence as Seq, Generator, List
+from collections.abc import Sequence as Seq, Generator
 
 from day02 import ProgramHalt
 from day05 import D5Processor
@@ -24,7 +24,7 @@ class D7Processor(D5Processor):
             return None
 
 
-def run_sequence(program: List[int], phase_nums: Seq[int]) -> int:
+def run_sequence(program: list[int], phase_nums: Seq[int]) -> int:
     assert len(phase_nums) == 5
     prog_out = 0
     processors = [

@@ -1,15 +1,13 @@
-from typing import List, Optional, Union
-
 DATA = """cqjxjnds"""
 
 BAD_LETTERS = {"i", "o", "l"}
 
 
-def valid_password(seq: Union[str, List[str]]) -> bool:
+def valid_password(seq: str | list[str]) -> bool:
     tri_seq = 0
     pair_1 = None
     pair_2 = None
-    last: Optional[str] = None
+    last: str | None = None
     for i, c in enumerate(seq):
         if c in BAD_LETTERS:
             return False

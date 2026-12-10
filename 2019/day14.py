@@ -1,6 +1,5 @@
 from math import ceil
 from pathlib import Path
-from typing import Dict, List
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -11,12 +10,12 @@ class Chemical:
         self.produced = None
         self.needs = None
 
-    def set_reaction(self, inputs: Dict["Chemical", int], resulting_num: int):
+    def set_reaction(self, inputs: dict["Chemical", int], resulting_num: int):
         self.produced = resulting_num
         self.needs = inputs
 
     def find_required_base(
-        self, required: int = 1, extras: Dict["Chemical", int] = None
+        self, required: int = 1, extras: dict["Chemical", int] = None
     ) -> int:
         if self.needs is None:
             return required
@@ -45,10 +44,10 @@ class Chemical:
         )
 
 
-def build_reactions(lines: List[str]) -> Dict[str, Chemical]:
+def build_reactions(lines: list[str]) -> dict[str, Chemical]:
     all_chem = {}
     for r_from, r_to in (line.split("=>") for line in lines):
-        needs: Dict[Chemical, int] = {}
+        needs: dict[Chemical, int] = {}
         for required, name in (p.split() for p in r_from.strip().split(",")):
             if name not in all_chem:
                 all_chem[name] = Chemical(name)

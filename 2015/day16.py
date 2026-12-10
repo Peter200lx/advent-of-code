@@ -1,6 +1,5 @@
 import re
 from pathlib import Path
-from typing import Dict
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -19,7 +18,7 @@ perfumes: 1"""
 MFCSAM = {k: int(v) for line in MFCSAM_TEXT.split("\n") for k, v in [line.split(": ")]}
 
 
-def parse_input(input_text: str) -> Dict[int, Dict[str, int]]:
+def parse_input(input_text: str) -> dict[int, dict[str, int]]:
     all_aunts = {}
     for line in input_text.split("\n"):
         aunt, metadata = line.split(": ", 1)
@@ -28,7 +27,7 @@ def parse_input(input_text: str) -> Dict[int, Dict[str, int]]:
     return all_aunts
 
 
-def part_2(aunts: Dict[int, Dict[str, int]]) -> int:
+def part_2(aunts: dict[int, dict[str, int]]) -> int:
     for aunt, prop in aunts.items():
         valid = True
         for key in prop:

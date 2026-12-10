@@ -1,5 +1,5 @@
 from collections import defaultdict
-from typing import List, Dict, Tuple, NamedTuple
+from typing import NamedTuple
 
 DATA = """#.#.#.##.#.##.###.#.###.#
 .#..#.....#..#######.##.#
@@ -74,18 +74,18 @@ NEW_DIR = {
 
 
 class Vector(NamedTuple):
-    dir: Tuple[int, int]
-    loc: Tuple[int, int]
+    dir: tuple[int, int]
+    loc: tuple[int, int]
 
 
-def initialize_grid(input_str: str) -> List[List[str]]:
+def initialize_grid(input_str: str) -> list[list[str]]:
     ret_grid = []
     for line in input_str.split("\n"):
         ret_grid.append(["i" if i == "#" else "c" for i in line])
     return ret_grid
 
 
-def make_dict_grid(in_grid: List[List[str]]) -> Dict[Tuple[int, int], str]:
+def make_dict_grid(in_grid: list[list[str]]) -> dict[tuple[int, int], str]:
     ret_dict = defaultdict(lambda: "c")
     center_y = len(in_grid) // 2
     for i, row in enumerate(in_grid):
@@ -97,12 +97,12 @@ def make_dict_grid(in_grid: List[List[str]]) -> Dict[Tuple[int, int], str]:
     return ret_dict
 
 
-def new_vect(new_dir: Tuple[int, int], old_loc: Tuple[int, int]) -> Vector:
+def new_vect(new_dir: tuple[int, int], old_loc: tuple[int, int]) -> Vector:
     new_loc = new_dir[0] + old_loc[0], new_dir[1] + old_loc[1]
     return Vector(new_dir, new_loc)
 
 
-def run_burst(grid: Dict[Tuple[int, int], str], start: Vector, evolve_dict: Dict[str, str]) -> Tuple[bool, Vector]:
+def run_burst(grid: dict[tuple[int, int], str], start: Vector, evolve_dict: dict[str, str]) -> tuple[bool, Vector]:
     new_dir = NEW_DIR[grid[start.loc]](start.dir)
     grid[start.loc] = evolve_dict[grid[start.loc]]
     return grid[start.loc] == "i", new_vect(new_dir, start.loc)

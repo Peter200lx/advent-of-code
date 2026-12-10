@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import NamedTuple, Tuple, Set, List
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -14,7 +14,7 @@ class Inst(NamedTuple):
     value: int
 
 
-def parse_input(in_str: str) -> Tuple[Set[Coord], List[Inst]]:
+def parse_input(in_str: str) -> tuple[set[Coord], list[Inst]]:
     dotstr, inststr = in_str.split("\n\n")
     return {
         Coord(int(x), int(y))
@@ -31,7 +31,7 @@ def flip(loc: int, amount: int) -> int:
     return amount - (loc - amount)
 
 
-def solve(dots: Set[Coord], instructions: List[Inst]):
+def solve(dots: set[Coord], instructions: list[Inst]):
     p1 = False
     for inst in instructions:
         if inst.line == "x":

@@ -1,5 +1,5 @@
 from collections import defaultdict
-from typing import Tuple, Dict, NamedTuple, List
+from typing import NamedTuple
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
@@ -34,7 +34,7 @@ class StateLogic(NamedTuple):
     next_state: str
 
 
-def parse_input(raw_str: str) -> Tuple[int, str, Dict[str, List[StateLogic]]]:
+def parse_input(raw_str: str) -> tuple[int, str, dict[str, list[StateLogic]]]:
     control_dict = {}
     instructions = raw_str.split("\n")
     start_state = instructions[0].split()[-1].rstrip(".")
@@ -57,8 +57,8 @@ def parse_input(raw_str: str) -> Tuple[int, str, Dict[str, List[StateLogic]]]:
 
 
 def step_machine(
-    control_dict: Dict[str, List[StateLogic]], tape: Dict[int, int], cur_state: str, cur_loc: int
-) -> Tuple[int, str]:
+    control_dict: dict[str, list[StateLogic]], tape: dict[int, int], cur_state: str, cur_loc: int
+) -> tuple[int, str]:
     current_value = tape[cur_loc]
     inst = control_dict[cur_state][current_value]
     tape[cur_loc] = inst.write

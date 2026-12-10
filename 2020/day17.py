@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-from typing import Set, Type
 
 DATA = """##......
 .##...#.
@@ -54,7 +53,7 @@ COORD4D_NEIGHBORS = [
 
 
 class Map:
-    def __init__(self, space: Set[Coord]):
+    def __init__(self, space: set[Coord]):
         self.space = space
         assert self.space, "Next step is bad if no items in set"
         if isinstance(next(iter(self.space)), Coord4D):
@@ -63,7 +62,7 @@ class Map:
             self.neighbor_dirs = COORD_NEIGHBORS
 
     @staticmethod
-    def load(lines: str, point_class: Type[Coord]):
+    def load(lines: str, point_class: type[Coord]):
         space = set()
         for y, line in enumerate(lines.split("\n")):
             for x, c in enumerate(line):

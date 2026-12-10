@@ -1,6 +1,6 @@
 from enum import Enum
 from pathlib import Path
-from typing import Sequence as Seq, List, Tuple
+from collections.abc import Sequence as Seq
 
 from day02 import Processor, ProgramHalt
 
@@ -14,8 +14,8 @@ class ParamTypes(Enum):
 
 
 class D5Processor(Processor):
-    def __init__(self, program: List[int], overrides: Seq[Tuple[int, int]] = tuple()):
-        super(D5Processor, self).__init__(program, overrides)
+    def __init__(self, program: list[int], overrides: Seq[tuple[int, int]] = tuple()):
+        super().__init__(program, overrides)
         self.mapping = {
             1: self.op_add,
             2: self.op_mul,
@@ -30,7 +30,7 @@ class D5Processor(Processor):
         self.input = []
         self.output = []
 
-    def run(self, input_queue: List[int]) -> List[int]:
+    def run(self, input_queue: list[int]) -> list[int]:
         self.input.extend(input_queue)
         ip = 0
         try:
@@ -39,7 +39,7 @@ class D5Processor(Processor):
         except ProgramHalt:
             return self.output
 
-    def _parse_modes(self, ip: int, opcodes: Tuple[ParamTypes, ...]) -> Tuple[int, ...]:
+    def _parse_modes(self, ip: int, opcodes: tuple[ParamTypes, ...]) -> tuple[int, ...]:
         op, *params = self.memory[ip : ip + len(opcodes)]
         for i, val in enumerate(params):
             if opcodes[i + 1] != ParamTypes.READ:

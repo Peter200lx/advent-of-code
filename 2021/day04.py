@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Tuple, NamedTuple
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -25,7 +25,7 @@ class Square:
     marked: bool
 
 
-def parse_input(lines: str) -> Tuple[List[int], List[Dict[Coord, Square]]]:
+def parse_input(lines: str) -> tuple[list[int], list[dict[Coord, Square]]]:
     num_line, *board_lines = lines.split("\n\n")
     nums = [int(i) for i in num_line.split(",")]
 
@@ -40,13 +40,13 @@ def parse_input(lines: str) -> Tuple[List[int], List[Dict[Coord, Square]]]:
     return nums, boards
 
 
-def check_lines(board: Dict[Coord, Square]) -> bool:
+def check_lines(board: dict[Coord, Square]) -> bool:
     return any(all(board[coord].marked for coord in combo) for combo in WINNING_COMBOS)
 
 
 def solve(
-    draws: List[int], boards: List[Dict[Coord, Square]], part1: bool = True
-) -> Tuple[int, int]:
+    draws: list[int], boards: list[dict[Coord, Square]], part1: bool = True
+) -> tuple[int, int]:
     done = set()
     for num in draws:
         for board in boards:

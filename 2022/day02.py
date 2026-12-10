@@ -40,7 +40,7 @@ def part2(c1: str, c2: str) -> int:
 
 if __name__ == "__main__":
     DATA = INPUT_FILE.read_text().strip()
-    INPUT_ELVES = [[c for c in line.split()] for line in DATA.split("\n")]
+    INPUT_ELVES = [[*line.split()] for line in DATA.split("\n")]
 
     print(sum(part1(r[0], r[1]) for r in INPUT_ELVES))
     print(sum(part2(r[0], r[1]) for r in INPUT_ELVES))

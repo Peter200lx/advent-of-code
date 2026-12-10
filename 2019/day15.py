@@ -1,6 +1,6 @@
 from enum import Enum
 from pathlib import Path
-from typing import List, NamedTuple, Dict
+from typing import NamedTuple
 
 from processor import Processor
 
@@ -43,7 +43,7 @@ MOVE_VEC = {
 }
 
 
-def print_room(room: Dict[Point, TileID]) -> None:
+def print_room(room: dict[Point, TileID]) -> None:
     miny = min(p.y for p in room)
     maxy = max(p.y for p in room)
     minx = min(p.x for p in room)
@@ -57,7 +57,7 @@ def print_room(room: Dict[Point, TileID]) -> None:
             raise
 
 
-def run_bot(program: List[int], debug: int = 0) -> Dict[Point, TileID]:
+def run_bot(program: list[int], debug: int = 0) -> dict[Point, TileID]:
     location = Point(0, 0)
     room = {location: TileID.EMPTY}
     running_bot = Processor(program, debug=debug).run_on_input_generator()
@@ -92,7 +92,7 @@ def run_bot(program: List[int], debug: int = 0) -> Dict[Point, TileID]:
         raise NotImplementedError(f"Don't expect the bot to ever halt the program")
 
 
-def fill_oxygen(room: Dict[Point, TileID]) -> int:
+def fill_oxygen(room: dict[Point, TileID]) -> int:
     oxygen_start = next(loc for loc, t in room.items() if t == TileID.OXYGEN)
     room = {loc for loc, t in room.items() if t == TileID.EMPTY}
     minutes = 0

@@ -1,6 +1,5 @@
 import re
 from pathlib import Path
-from typing import Dict, List, Tuple
 
 FILE_DIR = Path(__file__).parent
 
@@ -8,7 +7,7 @@ REPLACEMENT_RULES = """8: 42 | 42 8
 11: 42 31 | 42 11 31"""
 
 
-def update_rule_dict(rule_dict: Dict[str, List[List[str]]], replacement_rules: str) -> Dict[str, List[List[str]]]:
+def update_rule_dict(rule_dict: dict[str, list[list[str]]], replacement_rules: str) -> dict[str, list[list[str]]]:
     return {
         **rule_dict,
         **{
@@ -19,9 +18,9 @@ def update_rule_dict(rule_dict: Dict[str, List[List[str]]], replacement_rules: s
     }
 
 
-def read_input(lines: str) -> Tuple[Dict[str, List[List[str]]], List[str]]:
+def read_input(lines: str) -> tuple[dict[str, list[list[str]]], list[str]]:
     rules_str, messages_str = lines.split("\n\n")
-    rule_dict: Dict[str, List[List[str]]] = {
+    rule_dict: dict[str, list[list[str]]] = {
         num: [section.split() for section in right.split("|")]
         for line in rules_str.split("\n")
         for num, right in [line.split(": ")]
@@ -29,7 +28,7 @@ def read_input(lines: str) -> Tuple[Dict[str, List[List[str]]], List[str]]:
     return rule_dict, messages_str.split("\n")
 
 
-def build_rule(rules_dict: Dict[str, List[List[str]]], current_rule: str, depth: int = 0) -> str:
+def build_rule(rules_dict: dict[str, list[list[str]]], current_rule: str, depth: int = 0) -> str:
     sections = []
     for section in rules_dict[current_rule]:
         section_regex = ""
@@ -47,7 +46,7 @@ def build_rule(rules_dict: Dict[str, List[List[str]]], current_rule: str, depth:
     return regex_str if len(regex_str) == 1 else f"({regex_str})"
 
 
-def parse_messages(rules_dict: Dict[str, List[List[str]]], messages: List[str]) -> int:
+def parse_messages(rules_dict: dict[str, list[list[str]]], messages: list[str]) -> int:
     starting_rule = build_rule(rules_dict, "0")
     regex = re.compile(f"^{starting_rule}$")
     return sum(1 for m in messages if regex.match(m))

@@ -1,10 +1,9 @@
 from pathlib import Path
-from typing import List, Tuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
-def calc_both(moves: List[Tuple[str, int]]) -> Tuple[int, int]:
+def calc_both(moves: list[tuple[str, int]]) -> tuple[int, int]:
     forward = depth1aim = depth2 = 0
     for direction, n in moves:
         if direction == "up":

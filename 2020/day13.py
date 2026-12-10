@@ -1,5 +1,5 @@
 import math
-from typing import NamedTuple, List
+from typing import NamedTuple
 
 DATA = """1002576
 13,x,x,x,x,x,x,37,x,x,x,x,x,449,x,29,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,19,x,x,x,23,x,x,x,x,x,x,x,773,x,x,x,x,x,x,x,x,x,41,x,x,x,x,x,x,17"""
@@ -19,7 +19,7 @@ class BusInfo(NamedTuple):
             yield (i * self.id) - self.offset
 
 
-def part_1(buses: List[BusInfo], earliest_time) -> int:
+def part_1(buses: list[BusInfo], earliest_time) -> int:
     min_next = VERY_LARGE_NUMBER, BusInfo(-1, -1)
     for bus in buses:
         bus_min = next(i * bus.id for i in range(VERY_LARGE_NUMBER) if i * bus.id > earliest_time)
@@ -28,7 +28,7 @@ def part_1(buses: List[BusInfo], earliest_time) -> int:
     return (time - earliest_time) * bus.id
 
 
-def find_timestamp(buses: List[BusInfo]) -> int:
+def find_timestamp(buses: list[BusInfo]) -> int:
     timestamp = 0
     step = 1
     for bus in buses:
@@ -38,7 +38,7 @@ def find_timestamp(buses: List[BusInfo]) -> int:
     return timestamp
 
 
-def find_timestamp_brute(buses: List[BusInfo]) -> int:
+def find_timestamp_brute(buses: list[BusInfo]) -> int:
     *driven_buses, driving_bus = sorted(buses)
     print(driving_bus)
     print(driven_buses)

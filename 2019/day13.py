@@ -1,6 +1,5 @@
 from enum import Enum
 from pathlib import Path
-from typing import List, Tuple, Union
 
 from processor import Processor
 
@@ -15,18 +14,18 @@ class TileID(Enum):
     BALL = 4
 
 
-def print_board(board: List[List[TileID]]) -> None:
+def print_board(board: list[list[TileID]]) -> None:
     for row in board:
         print("".join(" #U=*"[i.value] for i in row))
 
 
 def read_output(
-    output: List[int],
-    board: List[List[TileID]],
+    output: list[int],
+    board: list[list[TileID]],
     score: int = 0,
     ball_x: int = None,
     paddle_x: int = None,
-) -> Tuple[int, int, int]:
+) -> tuple[int, int, int]:
     assert len(output) % 3 == 0
     for x, y, tid in (output[i : i + 3] for i in range(0, len(output), 3)):
         if x == -1:
@@ -62,8 +61,8 @@ def auto_key(ball_x: int, paddle_x: int) -> int:
 
 
 def play_bot(
-    program: List[int], part2: bool = False, debug: int = 0, manual: bool = False
-) -> Union[int, List[List[TileID]]]:
+    program: list[int], part2: bool = False, debug: int = 0, manual: bool = False
+) -> int | list[list[TileID]]:
     board = [[TileID.EMPTY for _ in range(37)] for _ in range(22)]
     override = [(0, 2)] if part2 else []
     running_bot = Processor(program, override, debug=debug).run_on_input_generator()

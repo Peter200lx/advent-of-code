@@ -1,11 +1,10 @@
 from pathlib import Path
-from typing import List, Tuple, Set, Dict
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
-def solve(grid: List[List[int]]) -> int:
-    seen_trees: Set[Tuple[int, int]] = set()
+def solve(grid: list[list[int]]) -> int:
+    seen_trees: set[tuple[int, int]] = set()
     for y, line in enumerate(grid):
         l_height = -1
         for x, height in enumerate(line):
@@ -29,7 +28,7 @@ def solve(grid: List[List[int]]) -> int:
     return len(seen_trees)
 
 
-def tree_score(forest: Dict[Tuple[int, int], int], start_x: int, start_y: int) -> int:
+def tree_score(forest: dict[tuple[int, int], int], start_x: int, start_y: int) -> int:
     score = 1
     my_height = forest.get((start_x, start_y))
     for direc in ((0, 1), (0, -1), (1, 0), (-1, 0)):
@@ -45,7 +44,7 @@ def tree_score(forest: Dict[Tuple[int, int], int], start_x: int, start_y: int) -
     return score
 
 
-def top_scenic(grid: List[List[int]]) -> int:
+def top_scenic(grid: list[list[int]]) -> int:
     tree_point_cloud = {}
     for y, line in enumerate(grid):
         for x, height in enumerate(line):

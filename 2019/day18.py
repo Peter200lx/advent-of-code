@@ -1,16 +1,16 @@
 import string
 from collections import deque
 from pathlib import Path
-from typing import NamedTuple, Tuple, FrozenSet
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
 class FoundKey(NamedTuple):
     name: str
-    loc: Tuple[int, int]
+    loc: tuple[int, int]
     dist: int
-    doors: FrozenSet[str]
+    doors: frozenset[str]
 
 
 ADJACENT = [(-1, 0), (1, 0), (0, 1), (0, -1)]

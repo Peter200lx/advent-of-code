@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import Tuple, List, Dict, Optional, Set
 
 FILE_DIR = Path(__file__).parent
 
@@ -10,19 +9,19 @@ class Bag:
     def __init__(self, desc: str, color: str):
         self.desc = desc
         self.color = color
-        self.parents: List["Bag"] = []
-        self.children: List[Tuple[int, "Bag"]] = []
+        self.parents: list["Bag"] = []
+        self.children: list[tuple[int, "Bag"]] = []
 
     @property
-    def id(self) -> Tuple[str, str]:
+    def id(self) -> tuple[str, str]:
         return self.desc, self.color
 
     def __repr__(self) -> str:
         return f"Bag({self.desc}-{self.color}, p-{len(self.parents)}, c-{len(self.children)})"
 
 
-def parse_lines(input_lines: str) -> Dict[Tuple[str, str], Bag]:
-    all_bags: Dict[Tuple[str, str], Bag] = {}
+def parse_lines(input_lines: str) -> dict[tuple[str, str], Bag]:
+    all_bags: dict[tuple[str, str], Bag] = {}
     for line in input_lines.split("\n"):
         container, items = line.split(" contain ")
         if "no other" in items:
@@ -39,7 +38,7 @@ def parse_lines(input_lines: str) -> Dict[Tuple[str, str], Bag]:
     return all_bags
 
 
-def uniq_parents(current_bag: Bag, visited_bags: Optional[Set[Tuple[str, str]]] = None) -> int:
+def uniq_parents(current_bag: Bag, visited_bags: set[tuple[str, str]] | None = None) -> int:
     if visited_bags is None:
         visited_bags = {current_bag.id}
     count = 0

@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import List, NamedTuple, Dict
+from typing import NamedTuple
 
 from processor import Processor
 
@@ -14,7 +14,7 @@ class Point(NamedTuple):
         return Point(self.y + other.y, self.x + other.x)
 
 
-def print_view(scan: Dict[Point, int], starty: int = 0, startx: int = 0) -> None:
+def print_view(scan: dict[Point, int], starty: int = 0, startx: int = 0) -> None:
     maxy = max(p.y for p in scan if scan[p])
     maxx = max(p.x for p in scan if scan[p])
     for row in range(starty, maxy + 1):
@@ -22,7 +22,7 @@ def print_view(scan: Dict[Point, int], starty: int = 0, startx: int = 0) -> None
         print("".join(" X."[i] for i in line))
 
 
-def check_location(bot: Processor, program: List[int], point: Point) -> int:
+def check_location(bot: Processor, program: list[int], point: Point) -> int:
     bot.reset_memory(program)
     try:
         running_bot = bot.run_on_input_generator()
@@ -35,7 +35,7 @@ def check_location(bot: Processor, program: List[int], point: Point) -> int:
         raise NotImplementedError(f"Don't expect the bot to ever halt the program")
 
 
-def run_bot(program: List[int]) -> Dict[Point, int]:
+def run_bot(program: list[int]) -> dict[Point, int]:
     bot = Processor(program)
     points_to_scan = [Point(y, x) for x in range(50) for y in range(50)]
     scan = {}
@@ -44,7 +44,7 @@ def run_bot(program: List[int]) -> Dict[Point, int]:
     return scan
 
 
-def find_top_right(scan: Dict[Point, int]) -> Point:
+def find_top_right(scan: dict[Point, int]) -> Point:
     square_size = max(p.x for p in scan)
     for y in range(square_size):
         p = Point(y, square_size)
@@ -63,7 +63,7 @@ OPPOSITE_CORNER = Point(99, -99)
 RESULT_CORNER = Point(0, -99)
 
 
-def part_2(program: List[int], scan: Dict[Point, int]) -> Point:
+def part_2(program: list[int], scan: dict[Point, int]) -> Point:
     bot = Processor(program)
     top_edge = find_top_right(scan)
     while True:

@@ -3,17 +3,8 @@ from collections import defaultdict
 from datetime import datetime
 from itertools import permutations
 
-from typing import (
-    List,
-    Set,
-    Tuple,
-    NamedTuple,
-    Iterator,
-    FrozenSet,
-    AbstractSet,
-    Sequence,
-    Dict,
-)
+from collections.abc import Iterator, Sequence
+from typing import NamedTuple, AbstractSet
 
 """The first floor contains a hydrogen-compatible microchip and a lithium-compatible microchip.
 The second floor contains a hydrogen generator.
@@ -54,7 +45,7 @@ def is_valid_elevator(item_set: AbstractSet[str]) -> bool:
     return is_valid_floor(item_set)
 
 
-def elevator_floor(board: Tuple[AbstractSet[str], ...]) -> int:
+def elevator_floor(board: tuple[AbstractSet[str], ...]) -> int:
     return ["EE" in f for f in board].index(True)
 
 
@@ -63,8 +54,8 @@ class MoveException(Exception):
 
 
 def move_elevator(
-    building: Tuple[FrozenSet[str], ...], direction: str, item_set: FrozenSet[str]
-) -> Tuple[FrozenSet[str], ...]:
+    building: tuple[frozenset[str], ...], direction: str, item_set: frozenset[str]
+) -> tuple[frozenset[str], ...]:
     if not is_valid_elevator(item_set):
         raise MoveException(f"Invalid contents for elevator (it would have {item_set}")
     cur_floor_num = elevator_floor(building)
@@ -74,8 +65,8 @@ def move_elevator(
     if not building[cur_floor_num].issuperset(item_set):
         raise MoveException(f"Item(s) {item_set} are not all on current floor (here: {building[cur_floor_num]})")
     items_plus_elevator = {"EE", *item_set}
-    cur_floor: FrozenSet[str] = frozenset(building[cur_floor_num] - items_plus_elevator)
-    next_floor: FrozenSet[str] = frozenset(building[next_floor_num] | items_plus_elevator)
+    cur_floor: frozenset[str] = frozenset(building[cur_floor_num] - items_plus_elevator)
+    next_floor: frozenset[str] = frozenset(building[next_floor_num] | items_plus_elevator)
     if not is_valid_floor(cur_floor):
         raise MoveException(f"Current floor is invalid if elevator leaves (it would have {cur_floor}")
     if not is_valid_floor(next_floor):
@@ -86,7 +77,7 @@ def move_elevator(
     return tuple(unlocked_building)
 
 
-def hand_written(building: Tuple[AbstractSet[str], ...], item_list: Sequence[str]):
+def hand_written(building: tuple[AbstractSet[str], ...], item_list: Sequence[str]):
     moves = [
         ("U", {"PG", "SG"}),
         ("D", {"SM", "SG"}),
@@ -109,14 +100,14 @@ def hand_written(building: Tuple[AbstractSet[str], ...], item_list: Sequence[str
 
 class PriorityStates(NamedTuple):
     priority: int
-    building: Tuple[FrozenSet[str], ...]
+    building: tuple[frozenset[str], ...]
 
 
-seen_buildings: Set[Tuple[Tuple[int, ...], ...]] = set()
-priority_states: List[PriorityStates] = []
+seen_buildings: set[tuple[tuple[int, ...], ...]] = set()
+priority_states: list[PriorityStates] = []
 
 
-def possible_moves_raw(building: Tuple[AbstractSet[str], ...]) -> Iterator[Tuple[str, FrozenSet[str]]]:
+def possible_moves_raw(building: tuple[AbstractSet[str], ...]) -> Iterator[tuple[str, frozenset[str]]]:
     current_floor = elevator_floor(building)
     possible_items = set(building[current_floor])
     possible_items.remove("EE")
@@ -131,8 +122,8 @@ def possible_moves_raw(building: Tuple[AbstractSet[str], ...]) -> Iterator[Tuple
     return ((d, frozenset(t)) for t in possible_combos for d in directions)
 
 
-def hash_state(building: Sequence[AbstractSet[str]]) -> Tuple[Tuple[int, ...], ...]:
-    part_mapping: Dict[str, List[int]] = defaultdict(lambda: [-1, -1])
+def hash_state(building: Sequence[AbstractSet[str]]) -> tuple[tuple[int, ...], ...]:
+    part_mapping: dict[str, list[int]] = defaultdict(lambda: [-1, -1])
     elevator = -1
     for i, floor in enumerate(building):
         for part in floor:
@@ -145,7 +136,7 @@ def hash_state(building: Sequence[AbstractSet[str]]) -> Tuple[Tuple[int, ...], .
     return tuple(sorted(tuple(v) for v in part_mapping.values())) + ((-2, elevator),)
 
 
-def find_moves(building: List[AbstractSet[str]], item_list: Sequence[str]):
+def find_moves(building: list[AbstractSet[str]], item_list: Sequence[str]):
     locked_building = tuple(frozenset(floor) for floor in building)
     heapq.heappush(priority_states, PriorityStates(0, locked_building))
     seen_buildings.add(hash_state(locked_building))

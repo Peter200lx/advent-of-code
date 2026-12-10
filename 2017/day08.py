@@ -1,4 +1,3 @@
-from typing import Dict, List, Tuple
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
@@ -9,7 +8,7 @@ c dec -10 if a >= 1
 c inc -20 if c == 10"""
 
 
-def parse_instructions(instructions: List[List[str]]) -> Tuple[Dict[str, int], int]:
+def parse_instructions(instructions: list[list[str]]) -> tuple[dict[str, int], int]:
     registers = {}
     max_value = 0
 
@@ -29,7 +28,7 @@ def parse_instructions(instructions: List[List[str]]) -> Tuple[Dict[str, int], i
 
 if __name__ == "__main__":
     DATA = INPUT_FILE.read_text().strip()
-    INSTRUCTIONS = [[chunk for chunk in line.split()] for line in DATA.split("\n")]
+    INSTRUCTIONS = [[*line.split()] for line in DATA.split("\n")]
     REGISTERS, MAX_VAL = parse_instructions(INSTRUCTIONS)
     print(max(REGISTERS.values()))
     print(REGISTERS)

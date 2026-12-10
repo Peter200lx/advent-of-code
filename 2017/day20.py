@@ -1,4 +1,3 @@
-from typing import List, Tuple
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
@@ -11,7 +10,7 @@ p=<-2,0,0>, v=< 1,0,0>, a=< 0,0,0>
 p=< 3,0,0>, v=<-1,0,0>, a=< 0,0,0>"""
 
 
-def load_data(particle_str: str) -> List[Tuple[Tuple[int, int, int], ...]]:
+def load_data(particle_str: str) -> list[tuple[tuple[int, int, int], ...]]:
     part_list = []
     for line in particle_str.split("\n"):
         part = tuple(tuple(int(i) for i in c[3:-1].split(",")) for c in line.split(", "))
@@ -19,7 +18,7 @@ def load_data(particle_str: str) -> List[Tuple[Tuple[int, int, int], ...]]:
     return part_list
 
 
-def find_lowest_acc(part_list: List[Tuple[Tuple[int, int, int]]]) -> List[int]:
+def find_lowest_acc(part_list: list[tuple[tuple[int, int, int]]]) -> list[int]:
     lowest_acc = sum(map(abs, part_list[0][2]))
     lowest_list = []
     for i, part in enumerate(part_list):
@@ -32,7 +31,7 @@ def find_lowest_acc(part_list: List[Tuple[Tuple[int, int, int]]]) -> List[int]:
     return lowest_list
 
 
-def clear_collisions(part_list: List[Tuple[Tuple[int, int, int]]]):
+def clear_collisions(part_list: list[tuple[tuple[int, int, int]]]):
     coll_dict = {}
     total_deletes = set()
     for i, part in enumerate(part_list):
@@ -47,7 +46,7 @@ def clear_collisions(part_list: List[Tuple[Tuple[int, int, int]]]):
         print(len(part_list))
 
 
-def step_simulation(part_list: List[Tuple[Tuple[int, int, int]]]):
+def step_simulation(part_list: list[tuple[tuple[int, int, int]]]):
     for i, part in enumerate(part_list):
         new_vel = tuple(sum(j) for j in zip(part[1], part[2]))
         new_pos = tuple(sum(j) for j in zip(part[0], new_vel))

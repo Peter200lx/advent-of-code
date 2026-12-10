@@ -1,6 +1,5 @@
 from itertools import combinations
 from pathlib import Path
-from typing import List
 
 from processor import Processor
 
@@ -40,7 +39,7 @@ def try_items(running_bot, items, debug):
     raise NotImplementedError("Didn't find a valid combination")
 
 
-def run_bot(program: List[int], debug: int = 0, auto: bool = False):
+def run_bot(program: list[int], debug: int = 0, auto: bool = False):
     running_bot = Processor(program).run_on_input_generator()
     output = next(running_bot)  # Move to first yield for .send(
 

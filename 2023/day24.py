@@ -1,19 +1,19 @@
 from itertools import combinations
 from pathlib import Path
-from typing import Iterable, List, Optional, Union, Tuple
+from collections.abc import Iterable
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 TEST_RANGE = range(7, 27)
 P1_RANGE = range(200_000_000_000_000, 400_000_000_000_000)
 
-TYPE_2D = Tuple[int, int]
-TYPE_2D_LINE = Tuple[TYPE_2D, TYPE_2D]
-TYPE_3D = Tuple[int, int, int]
-TYPE_3D_LINE = Tuple[TYPE_3D, TYPE_3D]
+TYPE_2D = tuple[int, int]
+TYPE_2D_LINE = tuple[TYPE_2D, TYPE_2D]
+TYPE_3D = tuple[int, int, int]
+TYPE_3D_LINE = tuple[TYPE_3D, TYPE_3D]
 
 
-def line_intersection(line1: TYPE_2D_LINE, line2: TYPE_2D_LINE) -> Optional[TYPE_2D]:
+def line_intersection(line1: TYPE_2D_LINE, line2: TYPE_2D_LINE) -> TYPE_2D | None:
     # From https://stackoverflow.com/a/20677983
     xdiff = (line1[0][0] - line1[1][0], line2[0][0] - line2[1][0])
     ydiff = (line1[0][1] - line1[1][1], line2[0][1] - line2[1][1])
@@ -32,7 +32,7 @@ def line_intersection(line1: TYPE_2D_LINE, line2: TYPE_2D_LINE) -> Optional[TYPE
     return int(x), int(y)
 
 
-def part_one(hailstones: List[TYPE_3D_LINE]) -> int:
+def part_one(hailstones: list[TYPE_3D_LINE]) -> int:
     lines = [
         (tuple(p[:2]), tuple(v[:2]), tuple(i + j for i, j in zip(p[:2], v[:2])))
         for p, v in hailstones
@@ -58,8 +58,8 @@ def part_one(hailstones: List[TYPE_3D_LINE]) -> int:
 
 
 def fast_fail_p1(
-    hailstones: List[TYPE_3D_LINE], rock_delta: Union[TYPE_2D, TYPE_3D], proj: range
-) -> Optional[TYPE_2D]:
+    hailstones: list[TYPE_3D_LINE], rock_delta: TYPE_2D | TYPE_3D, proj: range
+) -> TYPE_2D | None:
     master_inter = None
     for l1, l2 in combinations(hailstones, 2):
         l1_p1: TYPE_2D = tuple(l1[0][i] for i in proj)
@@ -92,7 +92,7 @@ def vec_1d_gen() -> Iterable[int]:
         yield -z
 
 
-def part_two(hailstones: List[TYPE_3D_LINE]) -> int:
+def part_two(hailstones: list[TYPE_3D_LINE]) -> int:
     # Using the idea from reddit of using the 2d crossings after adjusting for rock vector
     # https://www.reddit.com/r/adventofcode/comments/18pptor/comment/kepufsi/
     for rock_vel_2d in vec_2d_gen():

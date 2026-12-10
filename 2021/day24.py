@@ -1,11 +1,10 @@
 from functools import lru_cache
-from typing import Tuple
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
-def parse_section(lines: str) -> Tuple[int, int, int]:
+def parse_section(lines: str) -> tuple[int, int, int]:
     lines = lines.split("\n")
     *op, div1 = lines[3].split()
     assert op == ["div", "z"]
@@ -47,8 +46,8 @@ def processing(z, n, div1, add1, add2):
 
 @lru_cache(maxsize=None)
 def solve(
-    magic: Tuple[Tuple[int, int, int], ...], digits: range, z: int, depth: int = 0
-) -> Tuple[int, ...]:
+    magic: tuple[tuple[int, int, int], ...], digits: range, z: int, depth: int = 0
+) -> tuple[int, ...]:
     ideal = (z % 26) + magic[depth][1]
     for digit in digits:
         if magic[depth][0] == 26 and ideal != digit:

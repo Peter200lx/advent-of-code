@@ -2,7 +2,7 @@ from collections import deque
 from enum import Enum
 from math import prod
 from pathlib import Path
-from typing import Dict, List, NamedTuple, Set, Tuple
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -27,13 +27,13 @@ class Signal(NamedTuple):
 class Module:
     def __init__(self, line: str):
         self.name, rest = line.split(" -> ")
-        self.outputs = [s for s in rest.split(", ")]
+        self.outputs = [*rest.split(", ")]
         self.inputs = []
 
     def init(self):
         pass
 
-    def recv(self, signal: Signal) -> List[Signal]:
+    def recv(self, signal: Signal) -> list[Signal]:
         return [Signal(self.name, s, signal.pulse) for s in self.outputs]
 
 
@@ -45,7 +45,7 @@ class FlipFlop(Module):
     def init(self):
         self.state = Pulse.low
 
-    def recv(self, signal: Signal) -> List[Signal]:
+    def recv(self, signal: Signal) -> list[Signal]:
         if signal.pulse is Pulse.high:
             return []
         self.state = self.state.inv()
@@ -55,12 +55,12 @@ class FlipFlop(Module):
 class Conj(Module):
     def __init__(self, line: str):
         super().__init__(line[1:])
-        self.in_states: Dict[str, Pulse] = {}
+        self.in_states: dict[str, Pulse] = {}
 
     def init(self):
         self.in_states = {s: Pulse.low for s in self.inputs}
 
-    def recv(self, signal: Signal) -> List[Signal]:
+    def recv(self, signal: Signal) -> list[Signal]:
         assert signal.source in self.in_states
         self.in_states[signal.source] = signal.pulse
         if all(p is Pulse.high for p in self.in_states.values()):
@@ -72,7 +72,7 @@ class Conj(Module):
 
 class RatsNest:
     def __init__(self, instr: str):
-        self.modules: Dict[str, Module] = {}
+        self.modules: dict[str, Module] = {}
         for line in instr.split("\n"):
             if line.startswith("%"):
                 mod = FlipFlop(line)
@@ -93,7 +93,7 @@ class RatsNest:
 
         self.p2_sources = {}
 
-    def press_button(self, loop: int = 0) -> Tuple[int, int]:
+    def press_button(self, loop: int = 0) -> tuple[int, int]:
         lows = highs = 0
         queue = deque([Signal("button", "broadcaster", Pulse.low)])
         while queue:
@@ -113,7 +113,7 @@ class RatsNest:
         # print(f"{self.lows=}, {self.highs=}, {self.lows*self.highs}")
         return lows, highs
 
-    def find_useful(self, nodes: Set[str]):
+    def find_useful(self, nodes: set[str]):
         to_add = {i for m in nodes for i in self.modules[m].inputs if i not in nodes}
         while to_add:
             nodes |= to_add

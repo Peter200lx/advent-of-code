@@ -1,4 +1,3 @@
-from typing import List
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
@@ -10,7 +9,7 @@ EXAMPLE_DATA = """0
 -3"""
 
 
-def part_1(instructions: List[int]) -> int:
+def part_1(instructions: list[int]) -> int:
     current_location = 0
     count = 0
     while 0 <= current_location < len(instructions):
@@ -22,7 +21,7 @@ def part_1(instructions: List[int]) -> int:
     return count
 
 
-def part_2(instructions: List[int]) -> int:
+def part_2(instructions: list[int]) -> int:
     current_location = 0
     count = 0
     while 0 <= current_location < len(instructions):

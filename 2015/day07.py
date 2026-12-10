@@ -1,14 +1,13 @@
 from pathlib import Path
-from typing import Union, Dict, Optional
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
 class Operation:
-    def __init__(self, instructions: Dict[str, "Operation"], myid: str, a: Union[str, int]):
+    def __init__(self, instructions: dict[str, "Operation"], myid: str, a: str | int):
         self._a = a
-        self._a_value: Optional[int] = None
-        self._override: Optional[int] = None
+        self._a_value: int | None = None
+        self._override: int | None = None
         self.id = myid
         self.inst = instructions
 
@@ -36,9 +35,9 @@ class Invert(Operation):
 
 
 class And(Operation):
-    def __init__(self, instructions: Dict[str, "Operation"], myid: str, a: Union[str, int], b: Union[str, int]):
+    def __init__(self, instructions: dict[str, "Operation"], myid: str, a: str | int, b: str | int):
         self._b = b
-        self._b_value: Optional[int] = None
+        self._b_value: int | None = None
         super().__init__(instructions, myid, a)
 
     @property
@@ -69,14 +68,14 @@ class RShift(And):
 OPS_2 = {" AND ": And, " OR ": Or, " LSHIFT ": LShift, " RSHIFT ": RShift}
 
 
-def int_or_str(value: str) -> Union[str, int]:
+def int_or_str(value: str) -> str | int:
     try:
         return int(value)
     except ValueError:
         return value
 
 
-def parse_line(lines: str) -> Dict[str, Operation]:
+def parse_line(lines: str) -> dict[str, Operation]:
     instructions = {}
     for line in lines.split("\n"):
         in_op, out = line.split(" -> ")

@@ -1,7 +1,7 @@
 from collections import Counter
 from itertools import islice
 from pathlib import Path
-from typing import List, Tuple, Iterator
+from collections.abc import Iterator
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -16,7 +16,7 @@ def det_die() -> Iterator[int]:
         yield from range(1, 101)
 
 
-def part1(player_positions: List[int]) -> int:
+def part1(player_positions: list[int]) -> int:
     player_positions = [n - 1 for n in player_positions]
     player_scores = [0, 0]
     player = rolls = 0
@@ -31,7 +31,7 @@ def part1(player_positions: List[int]) -> int:
     return rolls * min(player_scores)
 
 
-def part2(pos: Tuple[int, int], sco: Tuple[int, int], seen: dict) -> Tuple[int, int]:
+def part2(pos: tuple[int, int], sco: tuple[int, int], seen: dict) -> tuple[int, int]:
     if prior := seen.get((pos, sco)):
         return prior
     if sco[0] >= 21:

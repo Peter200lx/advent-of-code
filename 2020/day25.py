@@ -1,11 +1,11 @@
 import sys
-from typing import Iterator, Tuple
+from collections.abc import Iterator
 
 DATA = """17115212
 3667832"""
 
 
-def yield_transform(subject_number: int) -> Iterator[Tuple[int, int]]:
+def yield_transform(subject_number: int) -> Iterator[tuple[int, int]]:
     val = 1
     for i in range(sys.maxsize):
         yield i, val
@@ -35,5 +35,5 @@ def calc_private_key(pubkey1: int, pubkey2: int, double_check=False):
 
 
 if __name__ == "__main__":
-    PUBKEY1, PUBKEY2 = [int(line) for line in DATA.split("\n")]
+    PUBKEY1, PUBKEY2 = (int(line) for line in DATA.split("\n"))
     calc_private_key(PUBKEY1, PUBKEY2)

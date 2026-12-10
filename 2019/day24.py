@@ -1,4 +1,4 @@
-from typing import NamedTuple, Dict
+from typing import NamedTuple
 
 DATA = """
 .##..
@@ -85,7 +85,7 @@ def part_1(bug_locs: set) -> int:
             previous_fields.add(array_hash)
 
 
-def recursive_adjacent_values(recursive_bugs: Dict[int, set], level: int, loc: Point):
+def recursive_adjacent_values(recursive_bugs: dict[int, set], level: int, loc: Point):
     for direction in ADJACENT:
         move = (loc.y + direction.y, loc.x + direction.x)
         if move == (2, 2):
@@ -116,7 +116,7 @@ def recursive_adjacent_values(recursive_bugs: Dict[int, set], level: int, loc: P
                 yield BUG
 
 
-def minute_passes_recursive(reference_bugs: Dict[int, set]) -> Dict[int, set]:
+def minute_passes_recursive(reference_bugs: dict[int, set]) -> dict[int, set]:
     below, above = min(reference_bugs) - 1, max(reference_bugs) + 1
 
     recursive_bugs = {}

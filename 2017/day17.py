@@ -1,5 +1,3 @@
-from typing import Tuple, List
-
 NUMBER_REPS_P1 = 2017
 NUMBER_REPS_P2 = 50000000
 
@@ -7,7 +5,7 @@ EXAMPLE_DATA = 3
 DATA = 366
 
 
-def build_list(num_steps: int, num_reps: int) -> Tuple[int, List[int]]:
+def build_list(num_steps: int, num_reps: int) -> tuple[int, list[int]]:
     cur_loc = 0
     spin_list = [0]
     for i in range(1, num_reps + 1):

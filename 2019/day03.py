@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import List, Dict, Tuple, NamedTuple
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -12,7 +12,7 @@ class Point(NamedTuple):
 DIRECTIONS = {"U": Point(1, 0), "D": Point(-1, 0), "R": Point(0, 1), "L": Point(0, -1)}
 
 
-def build_wire_points(wire_list: List[str]) -> Dict[Point, int]:
+def build_wire_points(wire_list: list[str]) -> dict[Point, int]:
     current_point = Point(0, 0)
     distance_so_far = 0
     loc_dict = {}
@@ -31,7 +31,7 @@ def build_wire_points(wire_list: List[str]) -> Dict[Point, int]:
     return loc_dict
 
 
-def find_cross(two_wires: List[List[str]]) -> Tuple[int, int]:
+def find_cross(two_wires: list[list[str]]) -> tuple[int, int]:
     wire1_dict = build_wire_points(two_wires[0])
     wire2_dict = build_wire_points(two_wires[1])
     crossing_points = set(wire1_dict) & set(wire2_dict)

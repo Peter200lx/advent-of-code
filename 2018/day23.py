@@ -1,6 +1,5 @@
 import re
 from collections import defaultdict, namedtuple
-from typing import List
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
@@ -10,7 +9,7 @@ Coord = namedtuple("Coord", ["x", "y", "z"])
 NanoBot = namedtuple("NanoBot", ["loc", "range"])
 
 
-def parse_input(instructions: str) -> List[NanoBot]:
+def parse_input(instructions: str) -> list[NanoBot]:
     list_o_bots = []
     for line in instructions.split("\n"):
         if line:
@@ -23,7 +22,7 @@ def calc_distance(loc1: Coord, loc2: Coord = Coord(0, 0, 0)) -> int:
     return abs(loc1.x - loc2.x) + abs(loc1.y - loc2.y) + abs(loc1.z - loc2.z)
 
 
-def in_range_of_bot(list_o_bots: List[NanoBot], center_bot: NanoBot) -> List[NanoBot]:
+def in_range_of_bot(list_o_bots: list[NanoBot], center_bot: NanoBot) -> list[NanoBot]:
     in_range_bots = []
     for bot in list_o_bots:
         if calc_distance(center_bot.loc, bot.loc) <= center_bot.range:
@@ -31,12 +30,12 @@ def in_range_of_bot(list_o_bots: List[NanoBot], center_bot: NanoBot) -> List[Nan
     return in_range_bots
 
 
-def part_1(list_o_bots: List[NanoBot]) -> int:
+def part_1(list_o_bots: list[NanoBot]) -> int:
     strongest = max(list_o_bots, key=lambda x: x.range)
     return len(in_range_of_bot(list_o_bots, strongest))
 
 
-def part_2(list_o_bots: List[NanoBot]) -> int:
+def part_2(list_o_bots: list[NanoBot]) -> int:
     bots_sharing_points = defaultdict(set)
     for i, first_bot in enumerate(list_o_bots):
         for second_bot in list_o_bots[i:]:

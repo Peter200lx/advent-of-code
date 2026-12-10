@@ -1,4 +1,3 @@
-from typing import Tuple
 import operator
 
 import numpy as np
@@ -47,7 +46,7 @@ def find_distance(grid: np.ndarray, value: int) -> int:
     return abs(y[0] - center) + abs(x[0] - center)
 
 
-def sum_surrounding(grid: np.ndarray, location: Tuple[int, int]) -> int:
+def sum_surrounding(grid: np.ndarray, location: tuple[int, int]) -> int:
     # print(grid[location[0]-1:location[0]+2, location[1]-1:location[1]+2])
     sumval = 0
     for diff in SURROUNDING:

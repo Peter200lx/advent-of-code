@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import List, Tuple, Optional
+from typing import Optional
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -12,8 +12,8 @@ class Dir:
     def __init__(self, name: str, parent: Optional["Dir"] = None):
         self.name = name
         self.parent = parent
-        self.files: List[Tuple[int, str]] = []
-        self.subdirs: List["Dir"] = []
+        self.files: list[tuple[int, str]] = []
+        self.subdirs: list["Dir"] = []
 
     def enter_subdir(self, name: str) -> "Dir":
         for subdir in self.subdirs:
@@ -21,7 +21,7 @@ class Dir:
                 return subdir
         raise NotImplementedError
 
-    def parse_ls(self, cli_log: List[List[str]], index: int) -> int:
+    def parse_ls(self, cli_log: list[list[str]], index: int) -> int:
         while index < len(cli_log):
             parts = cli_log[index]
             if parts[0] == "$":
@@ -33,23 +33,23 @@ class Dir:
             index += 1
         return index
 
-    def part_1(self) -> Tuple[int, int]:
+    def part_1(self) -> tuple[int, int]:
         my_size = sum(size for size, _name in self.files)
-        children_sizes: List[Tuple[int, int]] = [sd.part_1() for sd in self.subdirs]
+        children_sizes: list[tuple[int, int]] = [sd.part_1() for sd in self.subdirs]
         my_size += sum(child_size for child_size, _a in children_sizes)
         answer_total_so_far = sum(answer for _cs, answer in children_sizes)
         if my_size <= LARGEST_SIZE:
             answer_total_so_far += my_size
         return my_size, answer_total_so_far
 
-    def part_2(self, candidates: List[int]) -> int:
+    def part_2(self, candidates: list[int]) -> int:
         my_size = sum(size for size, _name in self.files)
         my_size += sum(sd.part_2(candidates) for sd in self.subdirs)
         candidates.append(my_size)
         return my_size
 
 
-def solve(cli_log: List[List[str]]) -> Tuple[int, int]:
+def solve(cli_log: list[list[str]]) -> tuple[int, int]:
     cwd = root = None
     index = 0
     while index < len(cli_log):
@@ -75,6 +75,6 @@ def solve(cli_log: List[List[str]]) -> Tuple[int, int]:
 
 if __name__ == "__main__":
     DATA = INPUT_FILE.read_text().strip()
-    INPUT_DATA = [[p for p in line.split()] for line in DATA.split("\n")]
+    INPUT_DATA = [[*line.split()] for line in DATA.split("\n")]
 
     print(solve(INPUT_DATA))

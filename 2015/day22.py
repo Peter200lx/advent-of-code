@@ -1,5 +1,5 @@
 import sys
-from typing import NamedTuple, Dict
+from typing import NamedTuple
 
 DATA = """Hit Points: 55
 Damage: 8"""
@@ -31,7 +31,7 @@ def run_turn(
     b_d: int,
     p_hp: int = PLAYER_HP,
     p_m: int = PLAYER_MANA,
-    effects: Dict[Spell, int] = None,
+    effects: dict[Spell, int] = None,
     player_turn: bool = True,
     depth: int = 20,
     hard_mode: bool = False,
@@ -82,6 +82,6 @@ def run_turn(
 
 
 if __name__ == "__main__":
-    BOSS_HP, BOSS_DAMAGE = [int(line.split(":")[1]) for line in DATA.split("\n")]
+    BOSS_HP, BOSS_DAMAGE = (int(line.split(":")[1]) for line in DATA.split("\n"))
     print(run_turn(BOSS_HP, BOSS_DAMAGE))
     print(run_turn(BOSS_HP, BOSS_DAMAGE, hard_mode=True))

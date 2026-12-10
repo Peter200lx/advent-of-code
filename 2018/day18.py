@@ -1,6 +1,5 @@
 import sys
 from collections import defaultdict, namedtuple
-from typing import List
 
 import numpy as np
 
@@ -126,7 +125,7 @@ def part_1(array: np.ndarray) -> int:
     return (array == WOOD).sum() * (array == YARD).sum()
 
 
-def part_2_build_array(array: np.ndarray) -> List[Seq]:
+def part_2_build_array(array: np.ndarray) -> list[Seq]:
     seen_values = defaultdict(list)
     repeating_array = None
     distance = None
@@ -150,7 +149,7 @@ def part_2_build_array(array: np.ndarray) -> List[Seq]:
     return repeating_array
 
 
-def part_2(sequence: List[Seq], n: int) -> int:
+def part_2(sequence: list[Seq], n: int) -> int:
     return sequence[(n - sequence[0].index - 1) % len(sequence)].value
 
 

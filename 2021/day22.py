@@ -1,7 +1,7 @@
 import re
 from collections import defaultdict
 from pathlib import Path
-from typing import NamedTuple, Dict, List, Optional, Tuple
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -34,15 +34,15 @@ class Cube(NamedTuple):
         return Cube(on, Coord(x0, y0, z0), Coord(x1, y1, z1))
 
     def overlap_1d(
-        self, other: Tuple[Coord, Coord], dimension: int
-    ) -> Optional[Tuple[int, int]]:
+        self, other: tuple[Coord, Coord], dimension: int
+    ) -> tuple[int, int] | None:
         my_min, my_max = self.c1[dimension], self.c2[dimension]
         o_min, o_max = other[0][dimension], other[1][dimension]
         if o_min > my_max or my_min > o_max:
             return None  # no overlap
         return max(o_min, my_min), min(o_max, my_max)
 
-    def overlap(self, other: Tuple[Coord, Coord]) -> Optional[Tuple["Coord", "Coord"]]:
+    def overlap(self, other: tuple[Coord, Coord]) -> tuple["Coord", "Coord"] | None:
         if (
             (xr := self.overlap_1d(other, 0)) is None
             or (yr := self.overlap_1d(other, 1)) is None
@@ -52,9 +52,9 @@ class Cube(NamedTuple):
         return tuple(Coord(xr[i], yr[i], zr[i]) for i in (0, 1))
 
 
-def part1(cubes: List[Cube]) -> int:
+def part1(cubes: list[Cube]) -> int:
     max_space = Cube(False, Coord(-50, -50, -50), Coord(50, 50, 50))
-    seen_cubes: Dict[Tuple[Coord, Coord], int] = defaultdict(int)
+    seen_cubes: dict[tuple[Coord, Coord], int] = defaultdict(int)
     for cube in cubes:
         if max_overlap := max_space.overlap((cube.c1, cube.c2)):
             for sq, count in tuple(seen_cubes.items()):
@@ -65,8 +65,8 @@ def part1(cubes: List[Cube]) -> int:
     return sum(c1.volume(c2) * count for (c1, c2), count in seen_cubes.items())
 
 
-def part2(cubes: List[Cube]) -> int:
-    seen_cubes: Dict[Tuple[Coord, Coord], int] = defaultdict(int)
+def part2(cubes: list[Cube]) -> int:
+    seen_cubes: dict[tuple[Coord, Coord], int] = defaultdict(int)
     for cube in cubes:
         new_cubes = defaultdict(int)
         for sq, count in seen_cubes.items():

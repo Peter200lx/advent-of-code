@@ -1,15 +1,15 @@
 import heapq
 from pathlib import Path
-from typing import Tuple, Iterable, Set, List, Dict, Optional
+from collections.abc import Iterable
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
-Point = Tuple[int, int]
+Point = tuple[int, int]
 
 
-def parse_map(in_str: str) -> Tuple[Set[Point], Dict[int, Point]]:
-    map: Set[Point] = set()
-    poi: Dict[int, Point] = {}
+def parse_map(in_str: str) -> tuple[set[Point], dict[int, Point]]:
+    map: set[Point] = set()
+    poi: dict[int, Point] = {}
     for y, line in enumerate(in_str.split("\n")):
         for x, c in enumerate(line):
             assert isinstance(c, str)
@@ -27,12 +27,12 @@ def _dirs(loc: Point) -> Iterable[Point]:
         yield loc[0] + point[0], loc[1] + point[1]
 
 
-def find_path(paths: Set[Point], poi: Dict[int, Point], start: int) -> Dict[int, int]:
+def find_path(paths: set[Point], poi: dict[int, Point], start: int) -> dict[int, int]:
     start_point = poi[start]
     rev_poi = {v: k for k, v in poi.items()}
-    breadth_first: List[Tuple[int, Point]] = [(0, start_point)]
-    visited: Set[Point] = {start_point}
-    seen_poi: Dict[int, Optional[int]] = {start: None}
+    breadth_first: list[tuple[int, Point]] = [(0, start_point)]
+    visited: set[Point] = {start_point}
+    seen_poi: dict[int, int | None] = {start: None}
     while seen_poi.keys() != poi.keys():
         prio, loc = heapq.heappop(breadth_first)
         for newloc in _dirs(loc):
@@ -52,7 +52,7 @@ def rec_shortest(all_distances, key, seen_so_far, p2: bool = False) -> int:
     return min(all_distances[key][f] + rec_shortest(all_distances, f, seen_so_far | {f}, p2) for f in remaining_keys)
 
 
-def find_fewest(paths: Set[Point], poi: Dict[int, Point], p2: bool = False) -> int:
+def find_fewest(paths: set[Point], poi: dict[int, Point], p2: bool = False) -> int:
     all_distances = {i: find_path(paths, poi, i) for i in poi}
     return rec_shortest(all_distances, 0, {0}, p2)
 

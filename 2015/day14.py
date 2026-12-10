@@ -1,5 +1,5 @@
 import re
-from typing import NamedTuple, List
+from typing import NamedTuple
 
 RE_NUMS = re.compile(r"-?\d+")
 
@@ -43,7 +43,7 @@ def distance(reindeer: Reindeer, time: int):
         return dist + reindeer.speed * remaining_time
 
 
-def score_points(reindeers: List[Reindeer], time: int):
+def score_points(reindeers: list[Reindeer], time: int):
     score = {r: 0 for r in reindeers}
     for t in range(1, time + 1):
         t_dist = {r: distance(r, t) for r in reindeers}

@@ -1,8 +1,6 @@
-import heapq
 import re
 from itertools import combinations, product
 from pathlib import Path
-from typing import List, Dict, Tuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -14,7 +12,7 @@ P1_TIME = 30
 P2_TIME = 26
 
 
-def parse_lines(lines: str) -> Dict[str, "Valve"]:
+def parse_lines(lines: str) -> dict[str, "Valve"]:
     valve_list = [Valve(line) for line in lines.split("\n")]
     valves = {v.name: v for v in valve_list}
     power = 0
@@ -32,15 +30,15 @@ class Valve:
         self.name = match["name"]
         self.rate = int(match["rate"])
         self.to_valves = match["to"].split(", ")
-        self.tunnels: List["Valve"] = []
+        self.tunnels: list["Valve"] = []
         self.pow: int = 0
 
     def __lt__(self, other: "Valve"):
         return self.rate > other.rate
 
 
-def get_int_distances(valves: Dict[str, Valve]) -> Dict[int, Dict[int, int]]:
-    distance_count: Dict[int, Dict[int, int]] = {}
+def get_int_distances(valves: dict[str, Valve]) -> dict[int, dict[int, int]]:
+    distance_count: dict[int, dict[int, int]] = {}
     for me in valves.values():
         me_dict = distance_count.setdefault(me.pow, {})
         me_dict[me.pow] = 0
@@ -58,11 +56,11 @@ def get_int_distances(valves: Dict[str, Valve]) -> Dict[int, Dict[int, int]]:
 
 
 def recursive_solve(
-    distance: Dict[int, Dict[int, int]],
-    rates: Dict[int, int],
+    distance: dict[int, dict[int, int]],
+    rates: dict[int, int],
     time_left: int,
     seen_valves: int,
-    states: Dict[int, int],
+    states: dict[int, int],
     cur_valve: int,
     total: int = 0,
 ):
@@ -86,14 +84,14 @@ def recursive_solve(
         )
 
 
-def part_1(valves: Dict[str, Valve], distance_count: [int, Dict[int, int]]) -> int:
+def part_1(valves: dict[str, Valve], distance_count: [int, dict[int, int]]) -> int:
     valve_rate = {v.pow: v.rate for v in valves.values() if v.rate}
     p1_cache = {}
     recursive_solve(distance_count, valve_rate, P1_TIME, 0, p1_cache, valves["AA"].pow)
     return max(p1_cache.values())
 
 
-def part_2(valves: Dict[str, Valve], distance_count: [int, Dict[int, int]]) -> int:
+def part_2(valves: dict[str, Valve], distance_count: [int, dict[int, int]]) -> int:
     valve_rate = {v.pow: v.rate for v in valves.values() if v.rate}
     p2_cache = {}
     recursive_solve(distance_count, valve_rate, P2_TIME, 0, p2_cache, valves["AA"].pow)

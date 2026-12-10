@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import NamedTuple, Set, Tuple
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -12,7 +12,7 @@ class Coord(NamedTuple):
         return abs(other.x - self.x) + abs(other.y - self.y)
 
 
-def load_galaxies(instr: str) -> Tuple[Set[Coord], Set[Coord]]:
+def load_galaxies(instr: str) -> tuple[set[Coord], set[Coord]]:
     galaxies = {
         Coord(x, y)
         for y, line in enumerate(instr.split("\n"))
@@ -43,7 +43,7 @@ def load_galaxies(instr: str) -> Tuple[Set[Coord], Set[Coord]]:
     return p1_gal, p2_gal
 
 
-def solve(galaxies: Set[Coord]) -> int:
+def solve(galaxies: set[Coord]) -> int:
     manhs = 0
     while galaxies:
         next_gal = galaxies.pop()

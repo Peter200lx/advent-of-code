@@ -1,6 +1,4 @@
 from pathlib import Path
-from pprint import pprint
-from typing import List, Dict, Union
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -8,7 +6,7 @@ SCRAMBLE_START = "abcdefgh"
 ALREADY_SCRAMBLED = "fbgdceah"
 
 
-def _handle_swap(cur_str: List[str], words: List[str]):
+def _handle_swap(cur_str: list[str], words: list[str]):
     if words[1] == "position":
         ind_x, ind_y = int(words[2]), int(words[5])
     elif words[1] == "letter":
@@ -19,21 +17,21 @@ def _handle_swap(cur_str: List[str], words: List[str]):
     cur_str[ind_x], cur_str[ind_y] = cur_str[ind_y], cur_str[ind_x]
 
 
-def _handle_reverse(cur_str: List[str], words: List[str]):
+def _handle_reverse(cur_str: list[str], words: list[str]):
     x, y = int(words[2]), int(words[4])
     rev_stop = x - 1 if x - 1 >= 0 else None
     return cur_str[:x] + cur_str[y:rev_stop:-1] + cur_str[y + 1 :]
 
 
-def _handle_move(cur_str: List[str], from_index: int, to_index: int):
+def _handle_move(cur_str: list[str], from_index: int, to_index: int):
     letter = cur_str[from_index]
     cur_str.remove(letter)
     cur_str.insert(to_index, letter)
 
 
 def interpret_moves(instructions: str, start: str = SCRAMBLE_START) -> str:
-    cur_str: List[str] = list(start)
-    reverse_map: Dict[int, List[List[Union[str, int]]]] = {n: [] for n in range(len(start))}
+    cur_str: list[str] = list(start)
+    reverse_map: dict[int, list[list[str | int]]] = {n: [] for n in range(len(start))}
     for line in instructions.split("\n"):
         reverse_debug = None
         words = line.split()
@@ -72,7 +70,7 @@ REVERSE_MAP = {1: 1, 3: 2, 5: 3, 7: 4, 2: -2, 4: -1, 6: 0, 0: -7}
 
 
 def reverse_scramble(instructions: str, end: str = ALREADY_SCRAMBLED) -> str:
-    cur_str: List[str] = list(end)
+    cur_str: list[str] = list(end)
     for line in reversed(instructions.split("\n")):
         words = line.split()
         if words[0] == "swap":  # ok

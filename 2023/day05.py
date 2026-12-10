@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import List, Tuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -27,7 +26,7 @@ class Mapping:
             return to_range[value - from_range.start]
         return value
 
-    def map_ranges(self, ranges: List[range]) -> List[range]:
+    def map_ranges(self, ranges: list[range]) -> list[range]:
         new_ranges = []
         for cur_range in ranges:
             for from_range, to_range in self.maps:
@@ -49,7 +48,7 @@ class Mapping:
         return new_ranges
 
 
-def parse_input(intext: str) -> Tuple[List[int], List[Mapping]]:
+def parse_input(intext: str) -> tuple[list[int], list[Mapping]]:
     initial, *maps = intext.split("\n\n")
     _start, rest = initial.split(": ")
     starting = [int(s) for s in rest.split()]
@@ -57,7 +56,7 @@ def parse_input(intext: str) -> Tuple[List[int], List[Mapping]]:
     return starting, all_mappings
 
 
-def part_one(starting: List[int], mappings: List[Mapping]) -> int:
+def part_one(starting: list[int], mappings: list[Mapping]) -> int:
     lowest_location = 9e99
     for seed_index in starting:
         next_index = seed_index
@@ -67,7 +66,7 @@ def part_one(starting: List[int], mappings: List[Mapping]) -> int:
     return lowest_location
 
 
-def part_two_ranges(starting: List[int], mappings: List[Mapping]) -> int:
+def part_two_ranges(starting: list[int], mappings: list[Mapping]) -> int:
     pairs = [starting[i : i + 2] for i in range(0, len(starting), 2)]
     ranges = [range(low, low + size) for low, size in pairs]
     for mapping in mappings:

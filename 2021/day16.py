@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 from math import prod
 from pathlib import Path
-from typing import List
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -37,7 +36,7 @@ class PacketSubPackets(Packet):
     type: int
     start: int
     end: int
-    subpackets: List[Packet]
+    subpackets: list[Packet]
 
     def sum_ver(self):
         return self.version + sum(subp.sum_ver() for subp in self.subpackets)

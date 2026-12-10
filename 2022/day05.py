@@ -1,19 +1,18 @@
 import re
 from pathlib import Path
-from typing import List, Dict
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 RE_NUMS = re.compile(r"-?\d+")
 
 
-def parse_start(start: str) -> Dict[int, List[str]]:
+def parse_start(start: str) -> dict[int, list[str]]:
     start_lines = start.split("\n")
-    index_to_tower: Dict[int, int] = {}
+    index_to_tower: dict[int, int] = {}
     for i, c in enumerate(start_lines[-1]):  # find index of tower numbers
         if c.isdigit():
             index_to_tower[i] = int(c)
-    row_items: Dict[int, List[str]] = {i: [] for i in index_to_tower.values()}
+    row_items: dict[int, list[str]] = {i: [] for i in index_to_tower.values()}
     for row in start_lines[-2:None:-1]:  # move up towers
         for index, val in index_to_tower.items():
             if row[index] != " ":

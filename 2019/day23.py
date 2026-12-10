@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Iterator, List
+from collections.abc import Iterator
 
 from processor import Processor, ProgramHalt
 
@@ -7,7 +7,7 @@ INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
 class D23Processor(Processor):
-    def run_network_generator(self, nid: int, output_batch: int) -> Iterator[List[int]]:
+    def run_network_generator(self, nid: int, output_batch: int) -> Iterator[list[int]]:
         ip = 0
         self.input.append(nid)
         try:

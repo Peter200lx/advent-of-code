@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import NamedTuple, Set
+from typing import NamedTuple
 
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
@@ -43,7 +43,7 @@ class LoopNode:
         rev_deltas = tuple(sorted(n.coord - self.coord for n in self.neighbors))
         self.type = rev_dirs[rev_deltas]
 
-    def double_coords(self) -> Set[Coord]:
+    def double_coords(self) -> set[Coord]:
         coord = self.coord * 2
         if self.type == "|":
             return {coord, coord + Coord(0, 1)}

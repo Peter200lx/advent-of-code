@@ -1,7 +1,7 @@
 import re
 from operator import mul, add
 from pathlib import Path
-from typing import Callable, Optional
+from collections.abc import Callable
 
 FILE_DIR = Path(__file__).parent
 
@@ -9,7 +9,7 @@ FILE_DIR = Path(__file__).parent
 def seq_eval(chunk: str):
     i = 0
     n = None
-    op: Optional[Callable[[int, int], int]] = None
+    op: Callable[[int, int], int] | None = None
     while i < len(chunk):
         if chunk[i] == "(":
             sub_i, sub_n = seq_eval(chunk[i + 1 :])
@@ -48,7 +48,7 @@ def plus_prio_eval(chunk: str, mul_calc=False):
     print(f"chunk: {chunk}")
     i = 0
     n = None
-    op: Optional[Callable[[int, int], int]] = None
+    op: Callable[[int, int], int] | None = None
     while i < len(chunk):
         print(chunk, n)
         print(" " * i + "^")

@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import List
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -13,7 +12,7 @@ def aoc_hash(instr: str) -> int:
     return v
 
 
-def part_two(cmds: List[str]):
+def part_two(cmds: list[str]):
     boxes = [{} for _ in range(256)]
     for cmd in cmds:
         if "-" in cmd:
@@ -34,7 +33,7 @@ def part_two(cmds: List[str]):
 
 if __name__ == "__main__":
     DATA = INPUT_FILE.read_text().strip()
-    STRINGS = [s for s in DATA.split(",")]
+    STRINGS = [*DATA.split(",")]
 
     print(sum(aoc_hash(s) for s in STRINGS))
 

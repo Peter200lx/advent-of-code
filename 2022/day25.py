@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import List
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -14,7 +13,7 @@ def parse_5(in_str: str) -> int:
     return result
 
 
-def to_5(num: int) -> List[str]:
+def to_5(num: int) -> list[str]:
     processed = num
     result = []
     while processed:
@@ -32,7 +31,7 @@ def to_5(num: int) -> List[str]:
     return result
 
 
-def part_1(ints: List[int]) -> str:
+def part_1(ints: list[int]) -> str:
     in_sum = sum(ints)
     return "".join(to_5(in_sum))
 

@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, NamedTuple, Tuple
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -28,7 +28,7 @@ ADJACENT = [
 class Squid:
     coord: Coord
     step: int
-    adjacent: List["Squid"]
+    adjacent: list["Squid"]
     flashed: bool = False
 
     def run(self):
@@ -43,14 +43,14 @@ class Squid:
             self.flashed = False
 
 
-def build_adjacent(grid: Dict[Coord, Squid]):
+def build_adjacent(grid: dict[Coord, Squid]):
     for squid in grid.values():
         squid.adjacent = [
             grid[squid.coord + adj] for adj in ADJACENT if squid.coord + adj in grid
         ]
 
 
-def run(grid: List[Squid]) -> Tuple[int, int]:
+def run(grid: list[Squid]) -> tuple[int, int]:
     flashes = 0
     for i in range(1, 9999999):
         [squid.reset() for squid in grid]

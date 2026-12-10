@@ -87,7 +87,7 @@ def find_message(instructions):
     field = []
     for line in instructions:
         match = LINE_PARSE.match(line)
-        py, px, vy, vx = [int(i) for i in match.groups()]
+        py, px, vy, vx = (int(i) for i in match.groups())
         bounds.update(py, px)
         field.append(Vector(Coord(py, px), Coord(vy, vx)))
     # print_message(field, bounds)

@@ -1,6 +1,5 @@
 from collections import defaultdict
 from queue import Queue
-from typing import List, Optional
 
 DATA = """set b 93
 set c b
@@ -44,8 +43,8 @@ class Deadlock(Exception):
     pass
 
 
-class Program(object):
-    def __init__(self, myid: int, rcv_socket: Queue, send_socket: Queue, inst_list: List[str], debug: bool = True):
+class Program:
+    def __init__(self, myid: int, rcv_socket: Queue, send_socket: Queue, inst_list: list[str], debug: bool = True):
         self.registers = defaultdict(int)
         self.registers["p"] = myid
         if not debug:
@@ -97,13 +96,13 @@ class Program(object):
             else:
                 self.registers[x_val] = response
 
-    def i_jgz(self, x_val: str, y_val: str) -> Optional[int]:
+    def i_jgz(self, x_val: str, y_val: str) -> int | None:
         if self.get_value(x_val) > 0:
             return self.get_value(y_val)
         else:
             return None
 
-    def i_jnz(self, x_val: str, y_val: str) -> Optional[int]:
+    def i_jnz(self, x_val: str, y_val: str) -> int | None:
         if self.get_value(x_val) != 0:
             return self.get_value(y_val)
         else:
@@ -155,7 +154,7 @@ if __name__ == "__main__":
         from datetime import datetime
 
         print(datetime.now())
-    instructions = [s for s in DATA.split("\n")]
+    instructions = [*DATA.split("\n")]
     prog = Program(0, None, None, instructions)
     prog.run_insts()
     print(prog.mul_count)

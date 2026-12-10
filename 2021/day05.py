@@ -1,6 +1,6 @@
 from collections import defaultdict
 from pathlib import Path
-from typing import Dict, List, Tuple, NamedTuple
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -10,7 +10,7 @@ class Coord(NamedTuple):
     y: int
 
 
-def parse_input(lines: str) -> List[Tuple[Coord, Coord]]:
+def parse_input(lines: str) -> list[tuple[Coord, Coord]]:
     dual_coords = [line.split(" -> ") for line in lines.split("\n")]
     return [
         (
@@ -21,9 +21,9 @@ def parse_input(lines: str) -> List[Tuple[Coord, Coord]]:
     ]
 
 
-def solve(coord_pairs: List[Tuple[Coord, Coord]]) -> Tuple[int, int]:
-    seen_locs: Dict[Tuple[int, int], int] = defaultdict(int)
-    diagonals: List[Tuple[Coord, Coord]] = []
+def solve(coord_pairs: list[tuple[Coord, Coord]]) -> tuple[int, int]:
+    seen_locs: dict[tuple[int, int], int] = defaultdict(int)
+    diagonals: list[tuple[Coord, Coord]] = []
     for first, second in coord_pairs:
         if first.x == second.x:
             points_on_line = (

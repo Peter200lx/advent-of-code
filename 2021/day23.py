@@ -1,6 +1,7 @@
 import heapq
 from pathlib import Path
-from typing import NamedTuple, Dict, List, Optional, Tuple, Iterator
+from typing import NamedTuple
+from collections.abc import Iterator
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -28,7 +29,7 @@ def load_input(data: str):
 
 class WorldState(NamedTuple):
     hallway: str  # assert len(hallway)==11
-    rooms: Tuple[str, str, str, str]  # assert all(len(s) in (2, 4) for s in rooms)
+    rooms: tuple[str, str, str, str]  # assert all(len(s) in (2, 4) for s in rooms)
 
     def match_ideal(self):
         if self.hallway != EMPTY_HALLWAY:
@@ -39,7 +40,7 @@ class WorldState(NamedTuple):
                 return False
         return True
 
-    def room_leave(self, num: int) -> Tuple[str, int, Optional[str]]:
+    def room_leave(self, num: int) -> tuple[str, int, str | None]:
         room = self.rooms[num]
         if any(c not in (".", ROOMS[num]) for c in room):
             for depth, c in enumerate(room):
@@ -47,7 +48,7 @@ class WorldState(NamedTuple):
                     return c, depth, room[:depth] + "." + room[depth + 1 :]
         return "", 0, None  # Nothing to move
 
-    def hallway_leave(self) -> Iterator[Tuple[str, int, int, str]]:
+    def hallway_leave(self) -> Iterator[tuple[str, int, int, str]]:
         """Returns list of moves, where a move is:
         (letter moving, cost of move, room to enter, new hallway)
         """
@@ -72,7 +73,7 @@ class WorldState(NamedTuple):
 
     def hallway_enter(
         self, from_room: int, mover: str
-    ) -> Iterator[Tuple[int, Optional[int], str]]:
+    ) -> Iterator[tuple[int, int | None, str]]:
         hallway_start = HALLWAY_ROOM_LOCS[from_room]
         for left in range(hallway_start - 1, -1, -1):
             if self.hallway[left] != ".":
@@ -95,7 +96,7 @@ class WorldState(NamedTuple):
                 new_hallway = self.hallway[:right] + mover + self.hallway[right + 1 :]
                 yield right - hallway_start + 1, None, new_hallway
 
-    def room_enter(self, room_num: int, mover: str) -> Tuple[int, Optional[str]]:
+    def room_enter(self, room_num: int, mover: str) -> tuple[int, str | None]:
         room_type = ROOMS[room_num]
         if mover != room_type:
             return 0, None  # mover can't enter this room
@@ -111,7 +112,7 @@ class WorldState(NamedTuple):
             room[:deepest_open] + mover + room[deepest_open + 1 :],
         )
 
-    def yield_next(self) -> Iterator[Tuple[int, "WorldState"]]:
+    def yield_next(self) -> Iterator[tuple[int, "WorldState"]]:
         for leave in range(len(self.rooms)):
             mover, leave_cost, departed_room = self.room_leave(leave)
             if departed_room is None:
@@ -143,8 +144,8 @@ class WorldState(NamedTuple):
 
 
 def solve(starting_world: WorldState) -> int:
-    seen_worlds: Dict[WorldState, int] = {}
-    queue: List[Tuple[int, WorldState]] = []
+    seen_worlds: dict[WorldState, int] = {}
+    queue: list[tuple[int, WorldState]] = []
     heapq.heappush(queue, (0, starting_world))
     while queue:
         cost, cur_world = heapq.heappop(queue)
@@ -160,7 +161,7 @@ def solve(starting_world: WorldState) -> int:
     raise NotImplementedError
 
 
-def part2(start: Tuple[str, str, str, str]) -> int:
+def part2(start: tuple[str, str, str, str]) -> int:
     """Add
     #D#C#B#A#
     #D#B#A#C#
@@ -171,7 +172,7 @@ def part2(start: Tuple[str, str, str, str]) -> int:
     return solve(starting_world)
 
 
-def part1(start: Tuple[str, str, str, str]) -> int:
+def part1(start: tuple[str, str, str, str]) -> int:
     starting_world = WorldState(EMPTY_HALLWAY, start)
     return solve(starting_world)
 

@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import List, NamedTuple
+from typing import NamedTuple
 
 FILE_DIR = Path(__file__).parent
 
@@ -18,7 +18,7 @@ class Instruction(NamedTuple):
 
 
 class Processor:
-    def __init__(self, program: List[Instruction]):
+    def __init__(self, program: list[Instruction]):
         self.program = program
         self.acc = 0
         self.mapping = {m[3:]: getattr(self, m) for m in dir(self) if m.startswith("op_")}
@@ -47,7 +47,7 @@ class Processor:
         return ip + (1 if new_ip is None else new_ip)
 
 
-def part_2(instructions: List[Instruction]):
+def part_2(instructions: list[Instruction]):
     for i in range(len(instructions)):
         if instructions[i].op == "acc":
             continue

@@ -11,7 +11,7 @@ ioxxoj[asdfgh]zxcvbn"""
 
 if __name__ == "__main__":
     DATA = INPUT_FILE.read_text().strip()
-    addresses = [l for l in DATA.split("\n")]
+    addresses = [*DATA.split("\n")]
 
     hypernet = re.compile(r"\[([a-zA-Z]*)\]")
     abba = re.compile(r"([a-zA-Z])((?!\1)[a-zA-Z])\2\1")
@@ -32,14 +32,14 @@ if __name__ == "__main__":
     xyx[xyx]xyx
     aaa[kek]eke
     zazbz[bzb]cdb"""
-    addresses = [l for l in DATA.split("\n")]
+    addresses = [*DATA.split("\n")]
     aba = re.compile(r"(?=([a-zA-Z])((?!\1)[a-zA-Z])\1)")
 
     ssl_count = 0
     for addr in addresses:
         hypernet_parts = hypernet.findall(addr)
         # print(hypernet_parts)
-        reg_parts = "".join((re.sub("|".join(hypernet_parts), "", addr)))
+        reg_parts = "".join(re.sub("|".join(hypernet_parts), "", addr))
         # print(reg_parts)
         found = False
         for aba_part in aba.findall(reg_parts):

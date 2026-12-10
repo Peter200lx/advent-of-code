@@ -1,6 +1,6 @@
 import re
 from pathlib import Path
-from typing import NamedTuple, Tuple, Union, List
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -8,8 +8,8 @@ RE_NUMS = re.compile(r"-?\d+")
 
 
 class Target(NamedTuple):
-    x_range: Tuple[int, int]
-    y_range: Tuple[int, int]
+    x_range: tuple[int, int]
+    y_range: tuple[int, int]
 
     @staticmethod
     def from_str(in_str: str) -> "Target":
@@ -17,7 +17,7 @@ class Target(NamedTuple):
         return Target((xmin, xmax), (ymin, ymax))
 
 
-def fire_probe(target: Target, xvel: int, yvel: int, p2=False) -> Union[bool, int]:
+def fire_probe(target: Target, xvel: int, yvel: int, p2=False) -> bool | int:
     xloc = yloc = ymax = 0
     while xloc < target.x_range[1] and yloc > target.y_range[0]:
         xloc, yloc = xloc + xvel, yloc + yvel
@@ -33,7 +33,7 @@ def fire_probe(target: Target, xvel: int, yvel: int, p2=False) -> Union[bool, in
     return False
 
 
-def find_x_values(target: Target, only_stall: bool = False) -> List[int]:
+def find_x_values(target: Target, only_stall: bool = False) -> list[int]:
     possible_x = []
     for x in range(1, target.x_range[1] + 1):
         xvel = x

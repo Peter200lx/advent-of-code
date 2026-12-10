@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import List, NamedTuple, Tuple
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -39,7 +39,7 @@ HEX_DIRS = {
 
 
 class Dig:
-    def __init__(self, insts: List[Tuple[str, int, str]]):
+    def __init__(self, insts: list[tuple[str, int, str]]):
         cur = p2_cur = Coord(0, 0)
         self.p1_walls = [cur]
         self.p2_walls = [p2_cur]

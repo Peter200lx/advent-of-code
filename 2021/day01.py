@@ -1,16 +1,15 @@
 from pathlib import Path
-from typing import List
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
-def count_inc(input_list: List[int]) -> int:
+def count_inc(input_list: list[int]) -> int:
     # Great use of int(True) == 1 and zip from
     #  https://www.reddit.com/r/adventofcode/comments/r66vow/comment/hmrfyu8
     return sum(n > p for p, n in zip(input_list, input_list[1:]))
 
 
-def sliding_window(input_list: List[int], window_size: int = 3) -> List[int]:
+def sliding_window(input_list: list[int], window_size: int = 3) -> list[int]:
     return [
         sum(input_list[i - window_size : i])
         for i in range(window_size, len(input_list) + 1)

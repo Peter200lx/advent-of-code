@@ -19,7 +19,7 @@ def part2(s1: str, s2: str, s3: str) -> int:
 
 if __name__ == "__main__":
     DATA = INPUT_FILE.read_text().strip()
-    INPUT_DATA = [line for line in DATA.split("\n")]
+    INPUT_DATA = [*DATA.split("\n")]
 
     print(sum(sack_delta(r) for r in INPUT_DATA))
     print(sum(part2(*INPUT_DATA[i : i + 3]) for i in range(0, len(INPUT_DATA), 3)))

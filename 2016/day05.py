@@ -1,5 +1,5 @@
 from hashlib import md5
-from typing import Iterable
+from collections.abc import Iterable
 
 EXAMPLE_DATA = "abc"
 DATA = "uqwqemis"

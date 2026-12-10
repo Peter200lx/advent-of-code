@@ -97,7 +97,7 @@ if __name__ == "__main__":
         # print("".join(["#" if i in plants else " " for i in FULL_RANGE]))
         if iteration > 17:  # Prime the pump for part 2
             x_iters.append(iteration)
-            y_sums.append(sum([i for i in plants]))
+            y_sums.append(sum(plants))
     print(f"Part 1: {y_sums[-1]}")
 
     for iteration in range(21, PART_2_ITER):
@@ -111,4 +111,4 @@ if __name__ == "__main__":
         plants = run_transform(plants, instructions)
         # print("".join(["#" if i in plants else " " for i in FULL_RANGE]))
         x_iters.append(iteration)
-        y_sums.append(sum([i for i in plants]))
+        y_sums.append(sum(plants))

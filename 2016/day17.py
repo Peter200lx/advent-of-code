@@ -1,6 +1,6 @@
 from hashlib import md5
 import heapq
-from typing import NamedTuple, Optional, List, Tuple
+from typing import NamedTuple, Optional
 
 DATA = """qljzarfv"""
 OPEN_DOORS = {"b", "c", "d", "e", "f"}
@@ -29,7 +29,7 @@ FINAL_LOC = Coord(GRID_SIZE - 1, GRID_SIZE - 1)
 
 
 def available_routes(hash_so_far, loc: Coord):
-    next_paths: List[Tuple[str, Coord]] = []
+    next_paths: list[tuple[str, Coord]] = []
     next_hash = md5(hash_so_far.encode()).hexdigest()
     for i, c in enumerate(next_hash[:4]):
         if c not in OPEN_DOORS:
@@ -43,7 +43,7 @@ def available_routes(hash_so_far, loc: Coord):
 
 
 def find_shortest_route(start_hash):
-    heap: List[Tuple[int, str, Coord]] = [(len(start_hash), start_hash, Coord(0, 0))]
+    heap: list[tuple[int, str, Coord]] = [(len(start_hash), start_hash, Coord(0, 0))]
     last_valid = None
     while heap:
         _len, hash_so_far, loc = heapq.heappop(heap)

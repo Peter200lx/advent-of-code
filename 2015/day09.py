@@ -1,5 +1,3 @@
-from typing import Dict, Set, Optional
-
 DATA = """Faerun to Norrath = 129
 Faerun to Tristram = 58
 Faerun to AlphaCentauri = 13
@@ -33,7 +31,7 @@ Tambi to Straylight = 70"""
 class City:
     def __init__(self, my_id: str):
         self.id = my_id
-        self.neighbors: Dict["City", int] = {}
+        self.neighbors: dict["City", int] = {}
 
     def __hash__(self):
         return hash(self.id)
@@ -41,7 +39,7 @@ class City:
     def __repr__(self):
         return f"City({self.id})"
 
-    def shortest(self, visited: Optional[Set["City"]] = None) -> int:
+    def shortest(self, visited: set["City"] | None = None) -> int:
         if visited is None:
             visited = {self}
         if len(visited) == len(self.neighbors) + 1:
@@ -50,7 +48,7 @@ class City:
             dist + city.shortest(visited | {city}) for city, dist in self.neighbors.items() if city not in visited
         )
 
-    def longest(self, visited: Optional[Set["City"]] = None) -> int:
+    def longest(self, visited: set["City"] | None = None) -> int:
         if visited is None:
             visited = {self}
         if len(visited) == len(self.neighbors) + 1:
@@ -61,7 +59,7 @@ class City:
 
 
 def load_input(input_str: str):
-    all_cities: Dict[str, City] = {}
+    all_cities: dict[str, City] = {}
     for line in input_str.split("\n"):
         locs, dist = line.split(" = ")
         a, b = locs.split(" to ")

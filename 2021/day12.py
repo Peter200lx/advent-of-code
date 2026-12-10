@@ -1,6 +1,5 @@
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Set
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -8,13 +7,13 @@ INPUT_FILE = Path(__file__).with_suffix(".input")
 @dataclass
 class Cave:
     name: str
-    adjacent: Set["Cave"]
+    adjacent: set["Cave"]
     large: bool = False
 
     def __hash__(self):
         return self.name.__hash__()
 
-    def navigate_to_end(self, my_path: Set[str] = None, dupe_cave: bool = True) -> int:
+    def navigate_to_end(self, my_path: set[str] = None, dupe_cave: bool = True) -> int:
         my_path = my_path or set()
         if not self.large and self.name in my_path:
             if dupe_cave or self.name == "start":
@@ -46,5 +45,5 @@ if __name__ == "__main__":
     DATA = INPUT_FILE.read_text().strip()
 
     STARTING_CAVE = build_underground(DATA)
-    print((STARTING_CAVE.navigate_to_end()))
-    print((STARTING_CAVE.navigate_to_end(dupe_cave=False)))
+    print(STARTING_CAVE.navigate_to_end())
+    print(STARTING_CAVE.navigate_to_end(dupe_cave=False))

@@ -1,11 +1,10 @@
 import subprocess
 from pathlib import Path
-from typing import List, Dict
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
 
-def part_1(in_tuples: List[List[str]]) -> int:
+def part_1(in_tuples: list[list[str]]) -> int:
     vars = {}
     indicies = set(range(len(in_tuples)))
     while indicies:
@@ -19,7 +18,7 @@ def part_1(in_tuples: List[List[str]]) -> int:
     return int(vars["root"])
 
 
-def build_str(data_dict: Dict[str, str], start: str) -> str:
+def build_str(data_dict: dict[str, str], start: str) -> str:
     if start == "humn":
         return "x"
     components = data_dict.get(start).split()
@@ -30,7 +29,7 @@ def build_str(data_dict: Dict[str, str], start: str) -> str:
     raise NotImplemented
 
 
-def part_2(in_tuples: List[List[str]]):
+def part_2(in_tuples: list[list[str]]):
     """Need to have qalc installed and available on the CLI to run"""
     unprocessed = dict(in_tuples)
     left, _op, right = unprocessed.pop("root").split()

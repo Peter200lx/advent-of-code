@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import List, NamedTuple, Dict
+from typing import NamedTuple
 
 from processor import Processor
 
@@ -17,7 +17,7 @@ class Point(NamedTuple):
 ADJACENT = {Point(-1, 0), Point(1, 0), Point(0, 1), Point(0, -1)}
 
 
-def print_view(scaffold: Dict[Point, str]) -> None:
+def print_view(scaffold: dict[Point, str]) -> None:
     maxy = max(p.y for p in scaffold)
     maxx = max(p.x for p in scaffold)
     for row in range(maxy + 1):
@@ -104,7 +104,7 @@ C: R,8,L,6,L,4,L,10,R,8
 """
 
 
-def run_bot(program: List[int], debug: int = 0):
+def run_bot(program: list[int], debug: int = 0):
     running_bot = Processor(program, ((0, 2),),).run_on_input_generator()
     cam_out = next(running_bot)  # Move to first yield for .send(
     point_cloud, remaining = cam_out_to_point_cloud(cam_out)

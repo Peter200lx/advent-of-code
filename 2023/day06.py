@@ -1,7 +1,6 @@
 import re
 from math import prod
 from pathlib import Path
-from typing import List
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -22,7 +21,7 @@ class Race:
         return speed * remaining
 
 
-def parse_input(instr: str) -> List[Race]:
+def parse_input(instr: str) -> list[Race]:
     tstr, dstr = instr.split("\n")
     times = list(map(int, RE_NUMS.findall(tstr)))
     dists = list(map(int, RE_NUMS.findall(dstr)))

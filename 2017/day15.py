@@ -1,4 +1,4 @@
-from typing import Dict, Generator
+from collections.abc import Generator
 
 FACTORS = {"A": 16807, "B": 48271}
 MOD_VAL = 2147483647
@@ -23,7 +23,7 @@ def mult_gen(factor: int, start_val: int, multiple: int = 1) -> Generator[int, N
             yield last_val
 
 
-def find_count(start_dict: Dict[str, int], run_to: int, p2_dict: Dict[str, int] = None) -> int:
+def find_count(start_dict: dict[str, int], run_to: int, p2_dict: dict[str, int] = None) -> int:
     if p2_dict is None:
         p2_dict = {"A": 1, "B": 1}
     gen_a = mult_gen(FACTORS["A"], start_dict["A"], p2_dict["A"])

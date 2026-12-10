@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import NamedTuple, Dict, Tuple
+from typing import NamedTuple
 
 INPUT_FILE = Path(__file__).with_suffix(".input")
 
@@ -43,9 +43,9 @@ class Island:
 
     def bake_connections(
         self,
-    ) -> Tuple[Dict[Coord, Dict[Coord, int]], Dict[Coord, Dict[Coord, int]]]:
-        baked_p1: Dict[Coord, Dict[Coord, int]] = {}
-        baked_p2: Dict[Coord, Dict[Coord, int]] = {}
+    ) -> tuple[dict[Coord, dict[Coord, int]], dict[Coord, dict[Coord, int]]]:
+        baked_p1: dict[Coord, dict[Coord, int]] = {}
+        baked_p2: dict[Coord, dict[Coord, int]] = {}
         to_proc_forks = [(self.start, self.start + SLOPES["v"])]
         visited_starts = set()
         while to_proc_forks:
