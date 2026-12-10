@@ -186,7 +186,7 @@ class Creature:
             if self.part_2 and self.species == "E":
                 raise P2Exception(f"{self} just died, reset and up the power!")
             # print(self)
-            # print_board(board, self.all_creatures)
+            # print_board(maze, self.all_creatures)
             del self.all_creatures[self.loc]
 
 
@@ -246,7 +246,7 @@ def run_game(board: np.ndarray, npcs: Dict[Coord, Creature]) -> int:
     count = 0
     while True:
         # if count != 47:
-        #     print_board(board, npcs)
+        #     print_board(maze, npcs)
         #     print(f"count: {count} G HP: {[c for c in npcs.values() if c.species == 'G'][0].friendly_hp()}")
         #     print(f"count: {count} E HP: {[c for c in npcs.values() if c.species == 'E'][0].friendly_hp()}")
         sorted_npcs = sorted(npcs.values(), key=lambda npc: npc.loc)

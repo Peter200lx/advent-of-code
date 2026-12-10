@@ -67,7 +67,7 @@ def follow_line(result_str: List[str], line: np.ndarray) -> int:
 def follow_maze(board_str: str):
     maze_string = []
     board = np.array([list(l) for l in board_str.split("\n")])
-    # print(board)
+    # print(maze)
     starting_column = np.where(board[0, :] == "|")[0][0]
     vector = ("S", 0, starting_column)
     while True:
