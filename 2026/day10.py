@@ -50,7 +50,8 @@ def part2(maze: dict[Coord, str]) -> int:
     all_shelters = [l for l, c in maze.items() if c == "S"]
     all_robots = [l for l, c in maze.items() if c == "@"]
     all_shelter_paths = [flood(maze, l) for l in all_shelters]
-    ordered_shelter_paths = [d for d in all_shelter_paths for r in all_robots if r in d]
+    ordered_shelter_paths = [next(d for d in all_shelter_paths if r in d) for r in all_robots]
+    goal_state = tuple(next(s for s in all_shelters if s in d) for d in ordered_shelter_paths)
 
     def heuristic(robots: tuple[Coord, ...]) -> int:
         return max(ordered_shelter_paths[i][r_l] for i, r_l in enumerate(robots))
@@ -61,7 +62,7 @@ def part2(maze: dict[Coord, str]) -> int:
     while moves_to_check:
         _, state = heapq.heappop(moves_to_check)
         cost = state_values[state]
-        if all(maze[l] == "S" for l in state):
+        if state == goal_state:
             return cost
         for dir in ADJACENT_LOCS:
             new_r = tuple(n_l if (n_l := l + dir) in maze else l for l in state)
